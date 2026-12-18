@@ -1,0 +1,30 @@
+name: Verify published release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Check published binaries and embedded Worker files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(node -p "require('./codex/manifest.json').version")"
+          test -z "$RELEASE_TAG" || test "$RELEASE_TAG" = "$version"
+          gh release download "$version" --repo "$GITHUB_REPOSITORY" -D dist
+          cmp codex/manifest.json dist/manifest.json
+          cp dist/worker.mjs dist/released.mjs
+          node tools/package.mjs
+          cmp dist/released.mjs dist/worker.mjs
+          node --test tests/worker.test.mjs

@@ -1,7 +1,10 @@
 name: Publish installation page
 on:
-  release:
-    types: [published]
+  # Pages only allows the default branch. Always re-check the manifest
+  # from main and never run code or copy artifacts from the release job.
+  workflow_run:
+    workflows: ["Verify published release"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
