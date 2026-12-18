@@ -1,0 +1,13 @@
+name = "ai-subscribe-codex"
+main = "../dist/worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "https://transfer.ki-ki.app/codex/", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/index.html", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/SKILL.md", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/install.ps1", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/install.sh", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/manifest.json", zone_name = "ki-ki.app" }
+]

@@ -1,0 +1,9 @@
+.work/
+dist/
+*.exe
+*.test
+.DS_Store
+__pycache__/
+.dev.vars
+.env*
+.wrangler/

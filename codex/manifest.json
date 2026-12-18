@@ -1,0 +1,13 @@
+{
+  "version": "v0.1.0",
+  "sha256": {
+    "kiki-windows-amd64.exe": "13b0c99aadad510f303c1a7274bd8c87e07295547122d289d0e0b5e0dd850c88",
+    "kiki-windows-arm64.exe": "f4c8810cb1f6d46c6b8978c433994c84ae1b365fb4014207055892c4bf8c7099",
+    "kiki-darwin-arm64": "fb1a8091d784399aba09db6d4814eadcdb159b7eb52fe8d15435596a9c99606f",
+    "kiki-darwin-amd64": "242dca93ac944832d3b418f7a97320d732d27366c60ae2a6a629a82f26214077",
+    "install.ps1": "292cbbcbca169e66b222e3954966e344b7c76d7aca30bc9f49c1dda9b2064b37",
+    "install.sh": "13a4c3cbf8b3508434efbb9934d7a1ce3e0f523e7701031588017be490ec312c",
+    "SKILL.md": "12bc4742b76ff0945742a20cbf012a848f075a73c17316ae580ca7216211ee3f",
+    "index.html": "938d2e8410804f706f7e3924a1902bc5a61ba4c4a7127004d4adab12bae411e7"
+  }
+}
