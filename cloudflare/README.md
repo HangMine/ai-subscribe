@@ -15,6 +15,21 @@ https://transfer.ki-ki.app/codex/bin/kiki-darwin-amd64
 https://transfer.ki-ki.app/codex/bin/kiki-darwin-arm64
 ```
 
+### 日常发布
+
+发布最新正式版后，`Verify published release` 先校验发布包。成功后 [Publish Codex to Cloudflare](https://github.com/HangMine/ai-subscribe/actions/workflows/cloudflare.yml) 从 `main` 重新校验版本、文件哈希、Worker 和压缩包，再通过 Wrangler 发布新的 Worker 版本及静态资源。路由、DNS 和 GitHub Pages 由各自的配置管理。推送代码、创建草稿和发布预发布版都不会更新 Cloudflare。
+
+发布后自动请求上面 10 个地址，检查状态码、文件类型和 SHA-256，遇到跳转或内容不符会重试，持续失败则标记任务失败。可在仓库根目录运行 `node tests/verify_live.mjs` 复查。验收失败不会自动回滚，需先检查当前线上版本，再决定重试或回滚。
+
+若需重发，在上述工作流选择 **Run workflow** 和 `main`。只会部署与 `main` 清单匹配的最新正式版。认证失败时检查生产环境中的令牌权限和有效期。
+
+### 首次配置
+
+1. 先按下文的完整部署包说明创建 `ai-subscribe-codex`、绑定 `INSTALLERS` 并配置 10 条路由。更改路由时需另行处理。
+2. 在 GitHub 的 Settings → Environments 创建 `cloudflare-production`，仅允许 `main` 分支部署。
+3. 在 Cloudflare 的 [账户 API 令牌](https://dash.cloudflare.com/?to=/:account/api-tokens) 中选择 Specified Workers，仅授予 `ai-subscribe-codex` 的 Editor 权限。把账户 ID 和专用令牌分别保存为该 GitHub 环境的 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 密钥。不要提交密钥或使用本机登录凭据。
+4. 从 `main` 手动运行一次工作流，确认部署和线上验收均通过。
+
 ### 给 Cloudflare AI 的提示词
 
 下载 [完整部署包](https://github.com/HangMine/ai-subscribe/releases/latest/download/cloudflare.zip)，作为附件提供。首次部署或升级均可用这段话。

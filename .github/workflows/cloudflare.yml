@@ -1,0 +1,75 @@
+name: Publish Codex to Cloudflare
+
+on:
+  workflow_run:
+    workflows: ["Verify published release"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-codex-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'release' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: cloudflare-production
+      url: https://transfer.ki-ki.app/codex/
+    steps:
+      # Use the trusted main checkout, never code or artifacts from workflow_run.
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify the latest stable release against main
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run && "$TRIGGER_TAG" != "$latest" ]]; then
+            echo "Skipping a pre-release or superseded release."
+            exit 0
+          fi
+          RELEASE_TAG="$latest" bash tools/verify-release.sh
+          echo "version=$latest" >> "$GITHUB_OUTPUT"
+      - name: Prepare Wrangler
+        if: steps.release.outputs.version != ''
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save --no-audit --no-fund --ignore-scripts wrangler@4.176.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Deploy only the verified Worker version and assets
+        if: steps.release.outputs.version != ''
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.version }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing production account ID}"
+          : "${CLOUDFLARE_API_TOKEN:?Missing production API token}"
+          config=cloudflare/wrangler.toml
+          output="$RUNNER_TEMP/worker-version.jsonl"
+          WRANGLER_OUTPUT_FILE_PATH="$output" wrangler versions upload --config "$config" --message "KIKI $RELEASE_TAG"
+          id="$(jq -er 'select(.type == "version-upload" and .worker_name == "ai-subscribe-codex") | .version_id' "$output")"
+          [[ "$id" =~ ^[0-9a-f-]{36}$ ]]
+          wrangler versions deploy "$id@100%" --config "$config" --yes --message "KIKI $RELEASE_TAG"
+          printf 'Deployed %s · Worker version `%s`\n' "$RELEASE_TAG" "$id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify all 10 public URLs
+        if: steps.release.outputs.version != ''
+        run: node tests/verify_live.mjs

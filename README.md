@@ -61,5 +61,5 @@ python tests/verify_bundle.py
 
 1. 改版时替换上方版本号。构建会为四个目标生成二进制，并更新脚本、Skill、网页和 manifest 中的版本及哈希。发布前提交这些变更。
 2. 可设置 `KIKI_TEST_CLI` 为官方桌面版自带的 codex 可执行文件绝对路径，再运行 `go test -count=1 -run TestBundledCodex .`。该测试仅连接回环模拟服务，使用随机测试凭据并在结束后清理。
-3. 在对应提交创建 GitHub Release。上传 `dist/kiki-*`、`dist/worker.mjs`、`dist/cloudflare.zip` 和 `codex/manifest.json` 后发布。GitHub Actions 复核哈希并部署 GitHub Pages。不要将密钥写进仓库。
-4. 每次发版后按 [Cloudflare 部署说明](cloudflare/README.md) 更新主域名。主域名与 GitHub Pages 独立更新。
+3. 在对应的 `main` 提交创建 GitHub Release 草稿，上传 4 个 `dist/kiki-*`、`dist/worker.mjs`、`dist/cloudflare.zip` 和 `codex/manifest.json`，再发布为最新正式版。
+4. GitHub Actions 校验通过后分别发布 GitHub Pages 和 Cloudflare。等待 [Cloudflare 发布与验收](https://github.com/HangMine/ai-subscribe/actions/workflows/cloudflare.yml) 成功后再分享链接。首次设置、重试与回滚见 [部署说明](cloudflare/README.md)。
