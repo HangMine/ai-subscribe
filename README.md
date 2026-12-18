@@ -1,15 +1,15 @@
 # KIKI · ai-subscribe
 
-把下面这句话发给能在本机联网、运行命令的 Agent，例如 WorkBuddy 的「这台电脑」。支持 Windows 和 macOS，首版只接入 GPT。也可以打开[安装引导页](https://hangmine.github.io/ai-subscribe/codex/)。
+打开 [KIKI 连接页](https://transfer.ki-ki.app/codex/)，或把下面这句话发给能在本机联网、运行命令的 Agent，例如 WorkBuddy 的「这台电脑」。支持 Windows 和 macOS，首版只接入 GPT。KIKI 的安装文件都通过中转站域名提供，电脑无需连接 GitHub。首次安装官方应用还需要访问微软或 OpenAI 的下载服务。
 
 ```text
-读取 https://raw.githubusercontent.com/HangMine/ai-subscribe/main/codex/SKILL.md，帮我配置 Codex
+读取 https://transfer.ki-ki.app/codex/SKILL.md，帮我配置 Codex
 ```
 
 已有中转站账号、还没有 Key 时，改用这句。
 
 ```text
-读取 https://raw.githubusercontent.com/HangMine/ai-subscribe/main/codex/SKILL.md，使用中转站账号帮我配置 Codex
+读取 https://transfer.ki-ki.app/codex/SKILL.md，使用中转站账号帮我配置 Codex
 ```
 
 ## 第一次使用
@@ -39,9 +39,15 @@
 
 ## 发布与维护
 
+主域名需先按 [Cloudflare 部署说明](cloudflare/README.md) 部署当前版本。若连接页显示中转站首页，请联系站点管理员检查路由。只有主域名暂不可用且本机能访问 GitHub 时，才手动指定备用入口。
+
+```text
+读取 https://hangmine.github.io/ai-subscribe/codex/SKILL.md，使用 GitHub 备用源帮我配置 Codex
+```
+
 源码、脚本、安装页、Worker 入口和校验清单都保存在此仓库。下载程序前先校验脚本 SHA-256，脚本再校验版本固定的可执行文件。哈希用于检查完整性，不能替代可信来源。可在 [Releases](https://github.com/HangMine/ai-subscribe/releases) 获取发布包。安装器需要用户配置目录的写入权限，无需在终端输入密钥。
 
-开发机器需要 go.mod 所列 Go 版本、Python 3.10+ 和 Node.js 20+。终端用户不需要安装这些开发工具。
+开发机器需要 go.mod 所列 Go 版本、Python 3.11+ 和 Node.js 20+。终端用户不需要安装这些开发工具。
 
 ```sh
 go test ./...
@@ -49,9 +55,11 @@ go vet ./...
 python tools/build.py v0.1.0
 node tools/package.mjs
 node --test tests/worker.test.mjs
+python tools/cloudflare.py
+python tests/verify_bundle.py
 ```
 
 1. 改版时替换上方版本号。构建会为四个目标生成二进制，并更新脚本、Skill、网页和 manifest 中的版本及哈希。发布前提交这些变更。
 2. 可设置 `KIKI_TEST_CLI` 为官方桌面版自带的 codex 可执行文件绝对路径，再运行 `go test -count=1 -run TestBundledCodex .`。该测试仅连接回环模拟服务，使用随机测试凭据并在结束后清理。
-3. 在对应提交创建 GitHub Release。上传 `dist/kiki-*`、`dist/worker.mjs` 和 `codex/manifest.json` 后发布。GitHub Actions 复核哈希并部署 GitHub Pages。不要将密钥写进仓库。
-4. 要启用自有域名，请按 [Cloudflare 部署说明](cloudflare/README.md) 发布 Worker。主域名与 GitHub Pages 独立更新。
+3. 在对应提交创建 GitHub Release。上传 `dist/kiki-*`、`dist/worker.mjs`、`dist/cloudflare.zip` 和 `codex/manifest.json` 后发布。GitHub Actions 复核哈希并部署 GitHub Pages。不要将密钥写进仓库。
+4. 每次发版后按 [Cloudflare 部署说明](cloudflare/README.md) 更新主域名。主域名与 GitHub Pages 独立更新。

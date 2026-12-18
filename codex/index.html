@@ -20,7 +20,7 @@ details{padding:22px 0;border-bottom:1px solid #d9dfd4}summary{cursor:pointer;fo
 </head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#155e48"/><path d="M10 8v16M22 8l-8 8 8 8" stroke="#c4f1cc" stroke-width="3.5" fill="none"/></svg>KIKI</div>
-<a href="https://github.com/HangMine/ai-subscribe" rel="noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></header>
+<a href="https://transfer.ki-ki.app/" rel="noreferrer">KIKI 中转站 <span aria-hidden="true">↗</span></a></header>
 <main>
 <div class="hero">
 <section>
@@ -41,17 +41,17 @@ details{padding:22px 0;border-bottom:1px solid #d9dfd4}summary{cursor:pointer;fo
 </div>
 <details id="manual">
 <summary>AI 助手无法操作本机？</summary>
-<p>也可以从本机运行安装脚本。先确认你信任 <a href="https://github.com/HangMine/ai-subscribe/tree/main/codex">脚本来源</a>，选择系统，复制并在对应应用中执行。命令会下载并校验安装文件。</p>
+<p>选择系统，复制命令并在对应应用中执行。命令会从 transfer.ki-ki.app 下载并校验安装文件。运行前可查看 <a href="https://transfer.ki-ki.app/codex/install.ps1">Windows 脚本</a> 或 <a href="https://transfer.ki-ki.app/codex/install.sh">macOS 脚本</a>。</p>
 <select id="os" aria-label="操作系统"><option value="win">Windows · PowerShell</option><option value="mac">macOS · 终端</option></select>
 <pre id="cmd"></pre><button class="copy" data-copy="cmd"><span aria-live="polite">复制本机命令</span></button>
 <p>如果系统限制运行脚本，请联系管理员。请勿关闭安全保护。如果打开了官方安装页，安装完成后再次运行该命令。</p>
 </details>
 <details><summary>如何更换密钥或恢复原配置？</summary><p>把提示词里的「配置 Codex」改成「更换 Codex 的 Key」「诊断 Codex」「修复 Codex」或「恢复 Codex 原配置」。诊断仅检查本机，不发送模型请求。</p></details>
 </main>
-<footer><span>模型请求会经 transfer.ki-ki.app 转发，可能包含项目内容。</span><a href="https://transfer.ki-ki.app/" rel="noreferrer">KIKI 中转站 ↗</a></footer>
+<footer><span>模型请求会经 transfer.ki-ki.app 转发，可能包含项目内容。</span><a href="https://transfer.ki-ki.app/codex/manifest.json" rel="noreferrer">查看文件校验值 ↗</a></footer>
 <script>
-const pins='PS_SHA=292cbbcbca169e66b222e3954966e344b7c76d7aca30bc9f49c1dda9b2064b37 SH_SHA=13a4c3cbf8b3508434efbb9934d7a1ce3e0f523e7701031588017be490ec312c Release=v0.1.0'.split(' ').map(v=>v.split('=')[1])
-const base=location.hostname==='transfer.ki-ki.app'?'https://transfer.ki-ki.app/codex/':'https://raw.githubusercontent.com/HangMine/ai-subscribe/main/codex/'
+const pins='PS_SHA=585d2e19e207ebb12970909631b37f29d188851900ce41a808769b7d322d4838 SH_SHA=fa873b47773077febca7829a8e4f1f0aad9b891a6d924759d8285323c4d2cb2d Release=v0.1.1'.split(' ').map(v=>v.split('=')[1])
+const base='https://transfer.ki-ki.app/codex/'
 const el=id=>document.getElementById(id)
 let account=false
 function render(){
@@ -59,8 +59,8 @@ function render(){
   el('account').setAttribute('aria-pressed',account)
   el('prompt').textContent='读取 '+base+'SKILL.md，'+(account?'使用中转站账号':'')+'帮我配置 Codex'
   el('hint').textContent=account?'在 KIKI 网页自行登录，复制密钥。无需把密码发给助手。':'请在专用输入框或本机页面填写密钥，勿发到聊天框。'
-  const win="$f=Join-Path ([IO.Path]::GetTempPath()) (([guid]::NewGuid().ToString())+'.ps1'); try {Invoke-WebRequest -UseBasicParsing '"+base+"install.ps1' -OutFile $f; if ((Get-FileHash $f).Hash -ne '"+pins[0]+"') {throw 'Checksum mismatch'}; & $f"+(account?' -Account':'')+"} finally {Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue}"
-  const mac="(set -e; f=$(mktemp -t kiki); trap 'rm -f -- \"$f\"' EXIT; /usr/bin/curl --proto '=https' -fsS '"+base+"install.sh' -o \"$f\"; echo \""+pins[1]+"  $f\" | /usr/bin/shasum -a 256 -c -; /bin/bash \"$f\""+(account?' -account':'')+")"
+  const win="$f=Join-Path ([IO.Path]::GetTempPath()) (([guid]::NewGuid().ToString())+'.ps1'); try {Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -ErrorAction Stop '"+base+"install.ps1' -OutFile $f; if ((Get-FileHash $f).Hash -ne '"+pins[0]+"') {throw 'Checksum mismatch'}; & $f"+(account?' -Account':'')+"} finally {Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue}"
+  const mac="(set -e; f=$(mktemp -t kiki); trap 'rm -f -- \"$f\"' EXIT; /usr/bin/curl --disable --proto '=https' -fsS '"+base+"install.sh' -o \"$f\"; echo \""+pins[1]+"  $f\" | /usr/bin/shasum -a 256 -c -; /bin/bash \"$f\""+(account?' -account':'')+")"
   el('cmd').textContent=el('os').value==='win'?win:mac
 }
 el('api').onclick=()=>{account=false;render()}

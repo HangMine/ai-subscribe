@@ -9,5 +9,16 @@ routes = [
   { pattern = "https://transfer.ki-ki.app/codex/SKILL.md", zone_name = "ki-ki.app" },
   { pattern = "https://transfer.ki-ki.app/codex/install.ps1", zone_name = "ki-ki.app" },
   { pattern = "https://transfer.ki-ki.app/codex/install.sh", zone_name = "ki-ki.app" },
-  { pattern = "https://transfer.ki-ki.app/codex/manifest.json", zone_name = "ki-ki.app" }
+  { pattern = "https://transfer.ki-ki.app/codex/manifest.json", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/bin/kiki-windows-amd64.exe", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/bin/kiki-windows-arm64.exe", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/bin/kiki-darwin-amd64", zone_name = "ki-ki.app" },
+  { pattern = "https://transfer.ki-ki.app/codex/bin/kiki-darwin-arm64", zone_name = "ki-ki.app" }
 ]
+
+[assets]
+directory = "../dist/site/codex/bin"
+binding = "INSTALLERS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"

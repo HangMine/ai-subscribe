@@ -4,13 +4,14 @@ param(
     [ValidateSet('install','diagnose','repair','rotate','restore')]
     [string]$Action = 'install',
     [switch]$Account,
+    [switch]$Mirror,
     [string]$SecretFile,
     [switch]$VerifyOnly
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $Pins = ConvertFrom-StringData @'
-Release=v0.1.0
+Release=v0.1.1
 amd64=13b0c99aadad510f303c1a7274bd8c87e07295547122d289d0e0b5e0dd850c88
 arm64=f4c8810cb1f6d46c6b8978c433994c84ae1b365fb4014207055892c4bf8c7099
 '@
@@ -19,13 +20,10 @@ $Arch = $Cpu.ToLowerInvariant()
 if ($Arch -notin @('arm64','amd64')) { throw 'Use 64-bit Windows.' }
 $Name = "kiki-windows-$Arch.exe"
 $TempFile = Join-Path ([IO.Path]::GetTempPath()) ("kiki-" + [guid]::NewGuid().ToString('N') + '.exe')
-$Base = 'https://github.com/HangMine/ai-subscribe/releases/download/' + $Pins.Release
+$Base = 'https://transfer.ki-ki.app/codex/bin'
+if ($Mirror) { $Base = 'https://hangmine.github.io/ai-subscribe/codex/bin' }
 try {
-    try {
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Name" -OutFile $TempFile -TimeoutSec 120
-    } catch {
-        Invoke-WebRequest -UseBasicParsing -Uri "https://hangmine.github.io/ai-subscribe/codex/bin/$Name" -OutFile $TempFile -TimeoutSec 120
-    }
+    Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -Uri "$Base/$Name" -OutFile $TempFile -TimeoutSec 120
     if ((Get-FileHash -LiteralPath $TempFile -Algorithm SHA256).Hash -ne $Pins[$Arch]) { throw 'KIKI checksum mismatch. Stopped.' }
     if ($VerifyOnly) { Write-Output 'Verified'; return }
     $Arguments = @('-action', $Action)

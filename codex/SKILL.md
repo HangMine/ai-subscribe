@@ -5,7 +5,7 @@ description: 在 Windows 或 macOS 本机安装、配置或修复 Codex 桌面�
 
 # 用 KIKI 连接 Codex
 
-在用户的电脑执行。WorkBuddy 要选「这台电脑」。云电脑、远程容器、WSL 或没有本机权限时，不要在该环境安装。给用户 [本机安装页](https://hangmine.github.io/ai-subscribe/codex/)，让他们选择自己的系统。无法读取网页时直接展示该地址。不要要求完全访问、关闭系统保护或把密钥发到对话里。
+在用户的电脑执行。WorkBuddy 要选「这台电脑」。云电脑、远程容器、WSL 或没有本机权限时，不要在该环境安装。给用户 [连接页](https://transfer.ki-ki.app/codex/)，让他们选择自己的系统。无法读取网页时直接展示该地址。不要要求完全访问、关闭系统保护或把密钥发到对话里。
 
 ## 1. 确定操作
 
@@ -23,11 +23,13 @@ description: 在 Windows 或 macOS 本机安装、配置或修复 Codex 桌面�
 
 ## 3. 获取和执行
 
-从 `https://transfer.ki-ki.app/codex/` 获取对应脚本。下载失败、返回 HTML 或找不到文件时，改从 `https://raw.githubusercontent.com/HangMine/ai-subscribe/main/codex/` 获取。只用这两个来源。把脚本保存到新建的私有临时目录，按原始字节校验 SHA-256，校验不符时停止并重新获取最新版 Skill，不能跳过校验。不要直接执行下载的文本。
+默认仅从 `https://transfer.ki-ki.app/codex/` 获取脚本，安装程序也由该域名提供。禁用重定向。遇到网页、重定向或下载失败，停止并提示用户联系中转站管理员检查安装文件路由。不要让用户切换网络、访问代码托管站或自行寻找下载源。把脚本保存到新建的私有临时目录，按原始字节校验 SHA-256，校验不符时停止并重新获取最新版 Skill，不能跳过校验。不要直接执行下载的文本。
+
+仅当用户明确指定「使用 GitHub 备用源」时，从 `https://hangmine.github.io/ai-subscribe/codex/` 获取同版脚本并校验，Windows 追加 `-Mirror`，macOS 将 `--mirror` 放在脚本后的第一个参数。普通安装和账号模式都不自动切换。
 
 ```text
-PS_SHA=292cbbcbca169e66b222e3954966e344b7c76d7aca30bc9f49c1dda9b2064b37
-SH_SHA=13a4c3cbf8b3508434efbb9934d7a1ce3e0f523e7701031588017be490ec312c
+PS_SHA=585d2e19e207ebb12970909631b37f29d188851900ce41a808769b7d322d4838
+SH_SHA=fa873b47773077febca7829a8e4f1f0aad9b891a6d924759d8285323c4d2cb2d
 ```
 
 - Windows 下载 `install.ps1`，用 `Get-FileHash -Algorithm SHA256` 对比 PS_SHA，运行 `powershell.exe -NoProfile -File <本机脚本路径> -Action install`。若由程序引导登录追加 `-Account`，若客户端安全交付了临时文件追加 `-SecretFile <私密文件路径>`。

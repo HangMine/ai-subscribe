@@ -27,4 +27,5 @@ jobs:
           cp dist/worker.mjs dist/released.mjs
           node tools/package.mjs
           cmp dist/released.mjs dist/worker.mjs
+          python tests/verify_bundle.py
           node --test tests/worker.test.mjs
