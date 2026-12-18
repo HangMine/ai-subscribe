@@ -24,6 +24,9 @@
  let current=0;
  function renderPage(d){
    const next=frame.cloneNode(false);
+   // A direct dialog preview calls showModal before the first interaction.
+   next.removeAttribute("allow");
+   if (["receipt","verify"].includes(d.state?.focus)) next.setAttribute("allow","focus-without-user-activation");
    next.srcdoc=build(d);
    frame.replaceWith(next);
    frame=next;
