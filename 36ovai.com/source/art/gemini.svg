@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 196" width="340" height="196" class="ticket-face" aria-hidden="true">
+ <defs>
+  <clipPath id="tgcut"><path d="M18 1H267a8 8 0 0 0 16 0H322Q339 1 339 18V178Q339 195 322 195H283a8 8 0 0 0-16 0H18Q1 195 1 178V18Q1 1 18 1Z"/></clipPath>
+  <linearGradient id="tgwash" x1=".05" y1="0" x2=".98" y2="1"><stop stop-color="#1c3275"/><stop offset=".52" stop-color="#122050"/><stop offset="1" stop-color="#0b1332"/></linearGradient>
+  <linearGradient id="tgshine" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#8bb8ff" stop-opacity=".24"/><stop offset=".42" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <pattern id="tggrain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 1h1M4 4h1" stroke="#fff" opacity=".09"/></pattern>
+ </defs>
+ <path d="M18 1H267a8 8 0 0 0 16 0H322Q339 1 339 18V178Q339 195 322 195H283a8 8 0 0 0-16 0H18Q1 195 1 178V18Q1 1 18 1Z" fill="url(#tgwash)" stroke="#4064cc" stroke-width="1.2"/>
+ <g clip-path="url(#tgcut)" fill="#f2f6ff">
+  <path d="M0 0h340v196H0Z" fill="url(#tggrain)"/>
+  <path d="M0 0h340v196H0Z" fill="url(#tgshine)"/>
+  <path d="M275 0h66v196h-66Z" fill="#89b5ff" opacity=".08"/>
+  <path d="M275 11V185" stroke="#a6c6ff" opacity=".34" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <g opacity=".38" stroke="#7da8ff" fill="none" stroke-width=".75"><path d="M-6 176C94 210 176 58 264 146S348 94 362 120"/><path d="M-6 181C94 208 176 66 264 150S348 99 362 125"/><path d="M-6 186C94 206 176 74 264 154S348 104 362 130"/><path d="M-6 191C94 204 176 82 264 158S348 109 362 135"/><path d="M-6 196C94 202 176 90 264 162S348 114 362 140"/><path d="M-6 201C94 200 176 98 264 166S348 119 362 145"/><path d="M-6 206C94 198 176 106 264 170S348 124 362 150"/><path d="M-6 211C94 196 176 114 264 174S348 129 362 155"/><path d="M-6 216C94 194 176 122 264 178S348 134 362 160"/><path d="M-6 221C94 192 176 130 264 182S348 139 362 165"/></g>
+  <rect x="23" y="23" width="46" height="46" rx="14" fill="#fff"/>
+  <use href="#brand-g" x="32" y="32" width="28" height="28"/>
+  <text x="82" y="45" font-size="22" letter-spacing="-.6" font-weight="700" font-family="Segoe UI,PingFang SC,sans-serif">Gemini</text>
+  <text x="83" y="64" font-size="10.5" letter-spacing="2.2" font-weight="600" fill="#a5c4ff">SUBSCRIPTION</text>
+  <g transform="translate(23 136)">
+   <rect width="106" height="32" rx="16" fill="#8bb8ff" fill-opacity=".16" stroke="#a6c6ff" stroke-opacity=".3" stroke-width="1"/>
+   <path d="M14 11H26V22H14V11M17 8.5V12.5M23 8.5V12.5M14 15H26" fill="none" stroke="#c4daff" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+   <text x="36" y="20.8" font-size="13" font-weight="600" fill="#f2f6ff" class="face-term">核对期限</text>
+  </g>
+  <text x="144" y="156" font-size="10.5" letter-spacing="1.2" font-weight="600" fill="#a8c3f5" opacity=".78">kiki AI · SELECT</text>
+  <g transform="translate(307 26)" fill="#dce8ff">
+   <circle cx="0" cy="7" r="8.5" fill="none" stroke="#a6c6ff" stroke-width="1.2" opacity=".82"/>
+   <path d="m-3.6 7 2.5 2.5 4.8-5.2" stroke="#a6c6ff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="0" y="40" text-anchor="middle" font-size="11.5" letter-spacing="1" font-weight="650"><tspan x="0">订</tspan><tspan x="0" dy="17">阅</tspan><tspan x="0" dy="17">卡</tspan></text>
+   <g transform="translate(-10 102)" opacity=".65" stroke="#c2d7ff"><path d="M0 0h20" stroke-width="1"/><path d="M0 4h20" stroke-width="2.1"/><path d="M0 8h20" stroke-width="0.7"/><path d="M0 12h20" stroke-width="1.5"/><path d="M0 16h20" stroke-width="0.8"/><path d="M0 20h20" stroke-width="1.1"/><path d="M0 24h20" stroke-width="2.1"/><path d="M0 28h20" stroke-width="0.7"/><path d="M0 32h20" stroke-width="1.5"/><path d="M0 36h20" stroke-width="0.8"/><path d="M0 40h20" stroke-width="1.8"/></g>
+  </g>
+ </g>
+</svg>

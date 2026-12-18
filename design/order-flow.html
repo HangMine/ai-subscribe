@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJsb2dvIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCA0NCA0NCIgYXJpYS1oaWRkZW49InRydWUiPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExLjUiIGZpbGw9IiMxMTE0MTkiLz4KICA8cGF0aCBkPSJNMiAzMS41IDE4IDE1LjUgMzEgMTIuNSA0MiAyMi41VjMwLjVRNDIgNDIgMzAuNSA0MkgxMy41UTIgNDIgMiAzMS41WiIgZmlsbD0iIzFjMjIyZSIvPgogIDxyZWN0IHg9IjIuNiIgeT0iMi42IiB3aWR0aD0iMzguOCIgaGVpZ2h0PSIzOC44IiByeD0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xMSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8cGF0aCBkPSJNMTMgMTIuNVYzMS41TTEzLjUgMjMuNiAyNC40IDEzTTE4LjYgMTkgMjkuMiAzMS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzEuMiA2LjhRMzEuOCAxMS45IDM2LjQgMTIuNVEzMS44IDEzLjEgMzEuMiAxOC4yUTMwLjYgMTMuMSAyNiAxMi41UTMwLjYgMTEuOSAzMS4yIDYuOFoiIGZpbGw9IiMzZWU4YjgiLz4KPC9zdmc+">
+<title>kiki AI · 订单查询跳转预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans,"PingFang SC","Microsoft YaHei",sans-serif);color:var(--foreground,#111419)}
+main{max-width:720px;margin:auto}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ring,#0a7b5f);outline-offset:3px}
+button,svg{flex-shrink:0}
+[hidden]{display:none!important}
+.demo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.states{background:var(--secondary,#f1f1ef);border-radius:13px;display:flex;align-items:center;padding:3px;flex-wrap:wrap}
+.states button{min-height:38px;border-radius:10px;font-size:13px;font-weight:550;padding:5px 16px;color:var(--muted-foreground,#59606e)}
+.states [aria-pressed=true]{background:var(--card,#fff);color:var(--foreground,#111419);box-shadow:0 1px 4px #13261d19;font-weight:650}
+.mode{font-size:12px;color:var(--muted-foreground,#646972)}
+.preview{
+ --ink:#111419;--paper:#f5f4ef;--line:#e4e1d8;--jade:#087357;--jade-soft:#e6f7f1;--mut:#59606e;
+ background:var(--paper);color:var(--ink);border-radius:var(--radius,17px);
+ padding:clamp(10px,2.5vw,20px);font:14px/1.55 -apple-system,'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+ font-variant-numeric:tabular-nums;position:relative
+}
+.receipt{position:relative;background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(15px,3.2vw,24px)}
+.edge{position:relative;display:flex;align-items:flex-start;gap:8px;justify-content:space-between;padding-bottom:14px;border-bottom:1px dashed #d4d1c7}
+.state,.action,.line,.product,.tag,.go,.back,.sync,.tags,.hint{display:flex;align-items:center}
+.state,.sync,.tag{width:fit-content;gap:6px;min-height:28px;font-size:12px;font-weight:600;border-radius:22px;padding:3px 10px}
+.state,.tag{color:#855000;background:#f7eddf}
+[data-state=paid] .state,.mint{background:var(--jade-soft);color:var(--jade)}
+.sync{color:#83500b;font-size:12px;border:1px solid #ebcfac;position:relative;z-index:2}
+.sync:before{content:'';position:absolute;inset:-7px 0}
+.sync:hover{background:#fff7eb}
+.line{gap:8px;flex-wrap:wrap;margin-bottom:9px}
+svg.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.tiny{width:14px;height:14px}
+.amount{line-height:1.2;font-size:clamp(20px,4vw,27px);font-weight:740;letter-spacing:-.025em;white-space:nowrap;text-align:right}
+.amount small{display:block;color:var(--mut);font-size:12px;font-weight:450;letter-spacing:0;margin-bottom:5px}
+.no{font-weight:630;line-height:1.5;color:#2c3340}
+.time,.hint{color:var(--mut);font-size:13px}
+.time{margin-top:4px}
+.product{gap:14px;margin:16px 0 17px}
+.logo{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);flex:none}
+.product b{font-size:15px;font-weight:660}
+.tags{gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-weight:560;padding:3px 9px;min-height:24px}
+.action{justify-content:space-between;gap:12px}
+.hint{line-height:1.6}
+.go{align-self:center;background:var(--ink);color:white;justify-content:center;margin-left:auto;border-radius:13px;padding:11px 16px;font-weight:625;gap:7px;min-height:44px}
+#entry:after{content:'';position:absolute;inset:0;border-radius:20px}
+#list:has(#entry:hover){border-color:#8fcbb7}
+.go:hover{background:var(--jade)}
+#list:has(#entry:focus-visible){outline:2px solid var(--jade);outline-offset:2px}
+.callout{border-radius:12px;padding:11px 13px;background:#f5f4ef;color:var(--mut);font-size:13px;margin-top:10px}
+.back{gap:4px;min-height:40px;color:var(--jade);font-size:13px;font-weight:600}
+#destination .edge{align-items:center;padding-bottom:9px}
+.caption{font-size:12px;color:var(--mut)}
+#destination h2{font-size:20px;margin:15px 0 5px;line-height:1.42}
+#destination p{color:#454e5c;margin:4px 0 16px}
+#destination .action{border-top:1px dashed #d4d1c7;padding-top:15px}
+#destination{display:flex;flex-direction:column}
+#destination .action{margin-top:auto}
+#destination .hint{min-height:44px}
+#note{display:block;color:var(--muted-foreground,#62656e);font-size:12px;line-height:1.65;margin:10px 0 0}
+@media (max-width:540px){
+ .amount small{display:none}.product b{font-size:14px}.no{font-size:13px}.time,.hint{font-size:12px}
+ .go{font-size:13px;padding:10px 13px}.tags{gap:4px}.tag{font-size:11.5px;padding:3px 7px}.product{gap:11px}
+ .state,.sync{padding:3px 8px;font-size:11.5px}.line{gap:6px}
+ .states{width:100%}.states button{padding:4px 6px;flex:1}
+ .mode{display:none}
+ .time{white-space:nowrap}
+ .amount{position:absolute;right:0;top:2px}
+ #list .line{padding-right:87px}
+ .action{gap:8px}
+}
+@media(max-width:335px){.preview{padding:7px}.receipt{padding:13px}.product{gap:9px}.logo{width:39px;height:39px}.line{gap:4px}.sync,.state{padding:2px 6px}.action{flex-wrap:wrap}.hint{max-width:110px}.states button{font-size:12px}.caption{font-size:11px}.time{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){
+ .go,.sync,.receipt{transition:background-color .18s,border-color .18s}
+ .go svg{transition:transform .18s}.go:hover svg{transform:translateX(2px)}
+ #destination{animation:arrive .18s ease-out}
+ @keyframes arrive{from{border-color:#95d6c2;box-shadow:inset 0 0 0 2px #bce8d9}}
+}
+</style></head>
+<body><main>
+ <a href="./" style="display:inline-block;color:var(--jade,#076753);padding:9px 0 16px;font-size:14px;text-decoration:none">← 返回设计稿</a>
+ <div class="demo">
+  <div class="states" role="group" aria-label="切换模拟订单">
+   <button data-scene="due" aria-pressed="true">待付款</button>
+   <button data-scene="paid" aria-pressed="false">已付款</button>
+   <button data-scene="closed" aria-pressed="false">链接失效</button>
+  </div>
+  <small class="mode">模拟订单 · 无真实交易</small>
+ </div>
+ <div class="preview" data-state="due">
+  <article id="list" class="receipt" aria-label="订单尾号 8316">
+   <div class="edge">
+    <div>
+      <div class="line"><span class="state"><svg viewBox="0 0 20 20" class="icon tiny" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path id="tick" d="M10 5.5v5l3 2"/></svg><span id="status">待付款</span></span>
+      <button class="sync" id="sync"><svg viewBox="0 0 20 20" class="icon tiny" aria-hidden="true"><path d="M3 10a7 7 0 0 1 12.7-4L17 8m0-5v5h-5m5 2a7 7 0 0 1-12.7 4L3 12m0 5v-5h5"/></svg>主动查询</button></div>
+      <div class="no">订单号 ···· 8316</div><div class="time">下单时间　2026-12-18 09:32</div>
+    </div>
+    <div class="amount"><small>订单金额</small>¥117.70</div>
+   </div>
+   <div class="product">
+    <!-- The sample product icons are from Lobe Icons 1.107.0 (https://github.com/lobehub/lobe-icons).
+MIT License
+Copyright (c) 2023 LobeHub
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-6 -6 36 36"><rect x="-6" y="-6" width="36" height="36" fill="#e6f7f1"/><g fill-rule="evenodd" fill="#111419"><path d="M9.2 8.66V6.4q0-.3.24-.43L14 3.35a4 4 0 0 1 2.11-.52 4.54 4.54 0 0 1 4.67 4.57q0 .25-.03.54l-4.7-2.76a.8.8 0 0 0-.87 0zm10.61 8.8v-5.4a.8.8 0 0 0-.42-.74l-5.97-3.47 1.95-1.12a.4.4 0 0 1 .47 0l4.54 2.62a4.7 4.7 0 0 1 2.2 3.95 4.5 4.5 0 0 1-2.77 4.16m-12-4.76-1.96-1.14a.5.5 0 0 1-.24-.43V5.9a4.4 4.4 0 0 1 4.6-4.47q1.52.02 2.7.92L8.24 5.07a.8.8 0 0 0-.43.73zM12 15.13l-2.8-1.57v-3.33L12 8.66l2.8 1.57v3.33zm1.8 7.23q-1.52-.02-2.72-.93l4.69-2.71a.8.8 0 0 0 .43-.74v-6.9l1.97 1.15q.25.14.24.42v5.24a4.44 4.44 0 0 1-4.61 4.47m-5.64-5.3L3.6 14.43a4.7 4.7 0 0 1-2.18-3.95A4.5 4.5 0 0 1 4.2 6.33v5.42q0 .49.43.74l5.95 3.45-1.95 1.12a.4.4 0 0 1-.48 0m-.26 3.9a4.5 4.5 0 0 1-4.67-4.52q.01-.3.05-.57l4.69 2.7a.8.8 0 0 0 .85 0l5.97-3.44v2.26q0 .28-.23.43L10 20.43q-.95.53-2.11.52m5.9 2.82a5.95 5.95 0 0 0 5.82-4.75A5.96 5.96 0 0 0 22 8.85q.19-.75.2-1.5a5.93 5.93 0 0 0-7.83-5.64A6 6 0 0 0 10.2 0a5.95 5.95 0 0 0-5.83 4.76A5.95 5.95 0 0 0 2 14.94q-.19.75-.2 1.5a5.93 5.93 0 0 0 7.83 5.63 6 6 0 0 0 4.17 1.72z"/></g></svg>
+    <div><b>ChatGPT Plus 官方直充 · 月卡</b>
+      <div class="tags"><span class="tag mint">渠道 1 · 质保全程</span><span class="tag">数量 1</span></div>
+    </div>
+   </div>
+   <div class="action"><span id="hint" class="hint">原订单可继续付款</span>
+     <button class="go" id="entry" aria-label="订单详情，尾号 8316">订单详情<svg viewBox="0 0 20 20" class="icon" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
+   </div>
+   <div class="callout" role="status" id="result" hidden></div>
+  </article>
+  <section id="destination" class="receipt" hidden aria-labelledby="where">
+   <div class="edge">
+    <button class="back" id="back"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H3m5-5-5 5 5 5"/></svg>返回订单列表</button>
+    <span class="caption">跳转示意 · 模拟数据</span>
+   </div>
+   <h2 id="where"></h2>
+   <p id="desc"></p>
+   <div class="action"><span class="hint">订单尾号 8316　·　¥117.70</span><button class="go" id="pay">继续付款</button></div>
+   <div class="callout" id="demoEnd" role="status" hidden>演示到此结束。实际支付由原收银台处理，此处没有提交订单或扣款。</div>
+  </section>
+ </div>
+ <small id="note">点击卡片体验跳转。仅演示路径，原订单页的样式和付款资格由平台决定。</small>
+</main>
+<script>
+ const pick = id => document.getElementById(id);
+ const scenarios = {
+  due:{hint:'原订单可继续付款',title:'原订单详情 · 待付款',desc:'平台确认订单仍可支付时，买家在这里继续付原来的订单。若已经扣款，请先核对付款状态。'},
+  paid:{hint:'交付内容已隐藏',title:'原订单详情 · 已付款',desc:'查看这笔订单的交付内容或售后进度。平台要求登录或验证时，继续完成原有验证。'},
+  closed:{hint:'支付链接已失效',title:'订单详情 · 链接已失效',desc:'当前链接无法继续付款。已扣款请先查到账状态，有疑问可联系店铺客服并提供订单号。'}
+ };
+ let current = 'due';
+ const stage = document.querySelector('.preview');
+ function showList(returning) {
+  const item=scenarios[current];
+  const paid = current === 'paid';
+  pick('destination').hidden=true;
+  pick('list').hidden=false;
+  stage.dataset.state=current;
+  pick('status').textContent=paid?'已付款':'待付款';
+  pick('tick').setAttribute('d',paid?'M6 10l3 3 5-6':'M10 5.5v5l3 2');
+  pick('hint').textContent=item.hint;
+  pick('sync').hidden=paid;
+  pick('result').hidden=true;
+  pick('demoEnd').hidden=true;
+  if(returning)pick('entry').focus({preventScroll:true});
+ }
+ document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{
+  current=b.dataset.scene;
+  document.querySelectorAll('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  showList(false)
+ }));
+ pick('sync').onclick=()=>{
+  pick('result').textContent='状态仍为待付款。已扣款请勿重复付款。';
+  pick('result').hidden=false
+ };
+ pick('entry').onclick=()=>{
+  const item=scenarios[current];
+  pick('destination').style.minHeight=pick('list').getBoundingClientRect().height+'px';
+  pick('list').hidden=true;
+  pick('where').textContent=item.title;
+  pick('desc').textContent=item.desc;
+  pick('pay').hidden=current!=='due';
+  pick('destination').hidden=false;
+  pick('back').focus({preventScroll:true})
+ };
+ pick('pay').onclick=()=>pick('demoEnd').hidden=false;
+ pick('back').onclick=()=>showList(true);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!pick('destination').hidden)showList(true);
+ });
+</script>
+</body></html>

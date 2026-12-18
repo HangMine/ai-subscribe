@@ -1,0 +1,904 @@
+/* Full-width flagship command bar & architectural 3-column bento catalog */
+body.xj .tokyo-shop-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 20px;
+  margin: 18px 0 0;
+  align-items: center;
+}
+body.xj .tokyo-shop-layout > .tokyo-catalog-panel:not([hidden]) {
+  display: contents;
+}
+body.xj .tokyo-shop-layout > .panel,
+body.xj :is(.tokyo-catalog-heading, .tokyo-catalog-body, .tokyo-table-wrap, .tokyo-commodity-table) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  overflow: visible;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+body.xj :is(.tokyo-index-heading, .tokyo-mobile-category-panel, .tokyo-mobile-filter-trigger, .tokyo-catalog-heading > .tokyo-index-heading-copy, .tokyo-shop-layout .panel:before, .tokyo-mobile-sidebar-backdrop, .tokyo-commodity-table thead, .tokyo-commodity-table colgroup, .tokyo-category-icon, .tokyo-category-copy, .tokyo-category-toggle) {
+  display: none !important;
+}
+
+/* Segmented Brand Switcher (Row 1 Left) */
+body.xj .tokyo-shop-layout > .tokyo-sidebar-panel {
+  display: block !important;
+  position: static;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  max-height: none;
+  animation: none;
+  z-index: 1;
+  width: auto;
+  grid-column: 1;
+  grid-row: 1;
+}
+body.xj .tokyo-sidebar-panel > .panel-body {
+  overflow: visible;
+  max-height: none;
+  padding: 0;
+}
+body.xj #tokyo-category-tree {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: var(--track);
+  border: 1px solid #e1ded4;
+  border-radius: 14px;
+  min-height: 48px;
+}
+body.xj .tokyo-category-node {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+body.xj .tokyo-category-row {
+  gap: 0;
+}
+body.xj .tokyo-category-link {
+  transition: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 15px;
+  min-height: 38px;
+  width: auto;
+  box-shadow: none;
+  background: transparent;
+  color: #555c69;
+  font: 600 14px/1 var(--cn);
+  justify-content: center;
+  white-space: nowrap;
+}
+body.xj .tokyo-category-link:before,
+body.xj .tokyo-category-link:after {
+  display: none;
+}
+body.xj .tokyo-category-link:hover {
+  color: var(--ink);
+  background: #ffffff66;
+}
+body.xj .tokyo-category-link.is-active {
+  color: var(--ink);
+  font-weight: 720;
+  background: none;
+  box-shadow: none;
+}
+body.xj :is(#tokyo-category-tree,.xj-filters) {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+@media (min-width: 761px) {
+  body.xj #tokyo-category-tree.xj-slide:before { inset-block: 4px }
+}
+.xj-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.xj-cat svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Right-aligned Filter & Search Dock (Row 1 Right) */
+body.xj .tokyo-catalog-heading {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.xj-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--track);
+  border: 1px solid #e1ded4;
+  border-radius: 12px;
+  padding: 3px;
+  flex: none;
+}
+body.xj .xj-filters button {
+  font: 560 13px/1 var(--cn);
+  border-radius: 9px;
+  padding: 0 13px;
+  min-height: 34px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+body.xj .xj-filters button:hover {
+  color: var(--ink);
+}
+body.xj .xj-filters [aria-pressed=true] {
+  color: var(--ink);
+  font-weight: 660;
+}
+body.xj .tokyo-catalog-tools {
+  position: static !important;
+  flex: 0 1 240px;
+  width: auto;
+  min-width: 170px;
+  margin: 0;
+}
+body.xj .tokyo-search-combo {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 12px;
+  gap: 0;
+  min-width: 0;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  height: 42px;
+  border-radius: 12px;
+  width: 100%;
+}
+body.xj .tokyo-search-combo:focus-within {
+  border-color: var(--jade);
+  box-shadow: 0 0 0 3px #0c8a6b18;
+}
+body.xj .tokyo-searchbox {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  box-shadow: none;
+  background: none;
+  border: 0;
+}
+body.xj .tokyo-search-combo i {
+  display: none;
+}
+body.xj .item-search-input {
+  width: 100%;
+  min-width: 0;
+  font-size: 13.5px;
+  background: none;
+  height: 32px;
+  color: var(--ink);
+  box-shadow: none;
+  padding: 0;
+  border: none;
+}
+body.xj .tokyo-searchbox svg {
+  width: 16px;
+  height: 16px;
+  color: #7c8391;
+  flex: none;
+}
+body.xj .tokyo-catalog-tools .item-search-trigger {
+  font: 620 12.5px/1 var(--cn);
+  color: var(--ink);
+  background: var(--track);
+  border-radius: 8px;
+  flex: none;
+  border: none;
+  box-shadow: none;
+  padding: 0 12px;
+  height: 32px;
+  min-height: 32px;
+  width: auto;
+}
+body.xj .item-search-trigger:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Slim Editorial Context Sub-Bar (Row 2 Full Width) */
+.xj-subbar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 26px;
+}
+.xj-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.xj-heading h1 {
+  font: 760 22px/1.2 var(--cn);
+  letter-spacing: -.035em;
+  color: var(--ink);
+  margin: 0;
+}
+.xj-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--track);
+  color: var(--ink2);
+  font: 600 12px/1.4 var(--cn);
+}
+.xj-subnote {
+  margin: 0;
+  font: 480 12.5px/1.4 var(--cn);
+  color: var(--muted);
+}
+
+/* 3-Column Architectural Product Grid (Row 3 Full Width) */
+body.xj .tokyo-catalog-body {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+body.xj .tokyo-catalog-body:has(.item-list:empty,.is-loading .tokyo-empty-row) {
+  min-height: 75svh;
+}
+.tokyo-shop-layout:has(.item-list:empty,.is-loading .tokyo-empty-row) :is(.xj-rail,.xj-faq),
+.xj-count:empty { visibility: hidden }
+body.xj .tokyo-commodity-table {
+  display: block;
+}
+body.xj tbody.item-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  min-height: 180px;
+  align-content: start;
+}
+body.xj tbody.item-list > tr:not(.tokyo-commodity-row) {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+body.xj .tokyo-commodity-row:not(.xj-row) {
+  display: none;
+}
+
+/* Keep the old card sizes while Tokyo is fetching the next category.
+   Its default overlay alone would pass taps through to stale product links. */
+body.xj .is-loading .xj-row > *,
+body.xj .is-loading .xj-row:before,
+.tokyo-catalog-panel:has(.is-loading) .xj-count {
+  visibility: hidden;
+}
+body.xj .is-loading .xj-row:after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  background:
+    linear-gradient(var(--line) 0 0) left top / 40px 40px,
+    linear-gradient(var(--line) 0 0) 52px 6px / 36% 12px,
+    linear-gradient(var(--line) 0 0) left 68px / 85% 10px,
+    linear-gradient(var(--line) 0 0) left bottom / 28% 18px;
+  background-repeat: no-repeat;
+}
+body.xj .tokyo-table-loading {
+  top: 74px;
+  height: 42px;
+  margin-inline: auto;
+  width: max-content;
+  padding-inline: 16px;
+  background: var(--card);
+  border-radius: 22px;
+  font-size: 12px;
+  color: var(--jade);
+  box-shadow: 0 6px 22px #11141912;
+  backdrop-filter: none;
+  transition: none;
+}
+body.xj .tokyo-table-loading-spinner { border-top-color: var(--jade) }
+@media (prefers-reduced-motion: reduce) {
+  body.xj .tokyo-table-loading-spinner { animation: none }
+}
+
+/* Individual Product Card */
+body.xj .tokyo-commodity-table tr.xj-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: radial-gradient(240px 115px at 100% 0%, var(--soft), transparent 72%), var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px #11141908, 0 8px 22px -16px #11141914;
+  align-items: center;
+  margin: 0;
+  padding: 20px 20px 17px;
+  position: relative;
+  min-width: 0;
+}
+body.xj .tokyo-commodity-table tr.xj-row:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--edge));
+  opacity: .72;
+}
+body.xj .tokyo-commodity-table .xj-row td {
+  padding: 0 !important;
+  margin: 0;
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  display: block;
+  text-align: left;
+  color: var(--ink);
+  border: 0 !important;
+  box-shadow: none;
+  background: none;
+  white-space: normal;
+}
+body.xj .xj-row td:before,
+body.xj .xj-row td:after,
+body.xj .xj-row .tokyo-commodity-thumb,
+body.xj .xj-row .tokyo-commodity-tags,
+body.xj .xj-row .tokyo-commodity-action i {
+  display: none !important;
+}
+body.xj .xj-row .tokyo-commodity-main {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+}
+body.xj .xj-row .tokyo-commodity-anchor {
+  display: block;
+  min-width: 0;
+  border-radius: 0;
+  position: static;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+}
+body.xj .xj-row .tokyo-commodity-anchor:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+body.xj tr.xj-row:focus-within {
+  outline: 2.5px solid var(--jade);
+  outline-offset: 2px;
+}
+
+/* Card Header inside Anchor */
+.xj-tab {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 48px;
+  position: relative;
+}
+.xj-tab > svg:first-child {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 13px;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  flex: none;
+}
+.xj-tab > div {
+  min-width: 0;
+  flex: 1;
+}
+.xj-plan {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font: 740 18.5px/1.2 var(--cn);
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.xj-plan b {
+  font: 700 11.5px/1.3 var(--cn);
+  background: var(--soft);
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 2px 7px;
+  letter-spacing: 0;
+}
+.xj-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font: 540 12.5px/1.3 var(--cn);
+  color: var(--muted);
+}
+.xj-type:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.xj-row[data-kind="2"] .xj-type:before {
+  background: #8c6b4f;
+}
+
+/* Card Guidance Copy */
+body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-copy {
+  display: block;
+  min-width: 0;
+  max-width: none;
+}
+body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-copy:has(.xj-plain) .tokyo-commodity-name {
+  display: none;
+}
+body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-name,
+body.xj .tokyo-commodity-table .xj-row .xj-plain {
+  display: block;
+  white-space: normal;
+  font: 460 13.5px/1.55 var(--cn);
+  color: #545b68;
+  margin: 13px 0 14px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #efede7;
+  overflow-wrap: anywhere;
+  max-width: none;
+}
+
+/* Card Price & Savings Row */
+body.xj .tokyo-commodity-table .xj-row td.tokyo-commodity-price {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-self: center;
+}
+body.xj .xj-row .tokyo-commodity-price-stack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  column-gap: 11px;
+  min-height: 42px;
+  margin-bottom: 12px;
+}
+body.xj .xj-row .tokyo-commodity-price-main {
+  color: var(--ink);
+  font: 760 27px/1.1 var(--cn);
+  letter-spacing: -.04em;
+}
+body.xj .xj-row .tokyo-commodity-price-main:first-letter {
+  font-size: .64em;
+}
+
+/* Card Stock Status & Tactile Obsidian CTA */
+body.xj .tokyo-commodity-table .xj-row td.tokyo-commodity-muted {
+  grid-column: 1;
+  grid-row: 3;
+  font: 540 12px/1.4 var(--cn);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.xj .tokyo-commodity-table .xj-row td.tokyo-commodity-muted:before {
+  content: '库存';
+  display: inline-flex !important;
+  align-items: center;
+  padding-left: 11px;
+  background: radial-gradient(circle at 3px center, #10a37f 2.6px, transparent 3.4px);
+  line-height: 16px;
+  position: static;
+}
+body.xj .tokyo-commodity-table tr.xj-row.is-reserve td.tokyo-commodity-muted {
+  color: #9c5221;
+}
+body.xj .tokyo-commodity-table tr.xj-row.is-reserve td.tokyo-commodity-muted:before {
+  content: '';
+  display: block !important;
+  background: radial-gradient(circle at 3px center, #d47b2c 2.6px, transparent 3.4px);
+  padding-left: 7px;
+  height: 12px;
+}
+body.xj .tokyo-commodity-table tr.xj-row.xj-options:not(.is-reserve):not(.is-soldout) td.tokyo-commodity-muted {
+  font-size: 0;
+}
+body.xj .tokyo-commodity-table tr.xj-row.xj-options:not(.is-reserve):not(.is-soldout) td.tokyo-commodity-muted:before {
+  content: '按规格确认';
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+body.xj .tokyo-commodity-table .xj-row td.tokyo-commodity-action {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+}
+body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 620 13.5px/1 var(--cn);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 2px 6px #11141918;
+  padding: 0 16px;
+  height: 36px;
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  position: relative;
+  z-index: 1;
+}
+body.xj .tokyo-commodity-table .xj-row.is-reserve .tokyo-commodity-action-link {
+  color: #8c4b24;
+  background: #f7efe7;
+  border-color: #ead7c5;
+  box-shadow: none;
+}
+body.xj .xj-row .tokyo-commodity-action-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Empty, Rail & FAQ placement in Layout Grid */
+.xj-empty {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.xj-empty b {
+  font-size: 16px;
+  color: var(--ink);
+}
+.xj-empty p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+body.xj .tokyo-shop-layout > .xj-rail {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+.xj-faq {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  margin: 18px 0 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 6px 22px;
+}
+.xj-faq details {
+  padding: 15px 0;
+  border-top: 1px solid #efede7;
+  font-size: 14px;
+}
+.xj-faq details:first-child {
+  border-top: 0;
+}
+.xj-faq summary {
+  font-weight: 640;
+  color: var(--ink);
+  cursor: pointer;
+}
+.xj-faq p {
+  margin: 10px 0 2px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 1121px) {
+  body.xj .tokyo-catalog-heading {
+    justify-self: end;
+    width: min(100%, 478px);
+  }
+}
+@media (max-width: 1120px) {
+  body.xj .tokyo-shop-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  body.xj .tokyo-shop-layout > .tokyo-sidebar-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  body.xj .tokyo-catalog-heading {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+  .xj-subbar {
+    grid-row: 3;
+  }
+  body.xj .tokyo-catalog-body,
+  .xj-empty {
+    grid-row: 4;
+  }
+  body.xj .tokyo-shop-layout > .xj-rail {
+    grid-row: 5;
+  }
+  .xj-faq {
+    grid-row: 6;
+  }
+  body.xj .tokyo-catalog-tools {
+    flex: 1 1 220px;
+    max-width: 280px;
+  }
+}
+@media (min-width: 1021px) and (max-width: 1180px) {
+  body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-price-main {
+    font-size: 23px;
+  }
+  body.xj .tokyo-shell button.xj-compare {
+    font-size: 12px;
+    column-gap: 5px;
+  }
+  .xj-compare strong {
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+  body.xj .xj-row .tokyo-commodity-price-stack {
+    column-gap: 7px;
+  }
+}
+@media (max-width: 1020px) {
+  body.xj tbody.item-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (min-width: 601px) and (max-width: 790px) {
+  body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-price-main {
+    font-size: 22px;
+  }
+  body.xj .tokyo-shell button.xj-compare {
+    font-size: 12px;
+    column-gap: 5px;
+  }
+  .xj-compare strong {
+    padding: 2px 5px;
+    font-size: 10.5px;
+  }
+  body.xj .xj-row .tokyo-commodity-price-stack {
+    column-gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  body.xj .tokyo-shop-layout {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  body.xj #tokyo-category-tree {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-height: 46px;
+    padding: 3px;
+    border-radius: 12px;
+  }
+  body.xj .tokyo-category-link {
+    min-height: 38px;
+    padding: 0 11px;
+    font-size: 13.5px;
+    border-radius: 9px;
+  }
+  .xj-cat {
+    gap: 5px;
+  }
+  .xj-cat svg {
+    width: 16px;
+    height: 16px;
+  }
+  body.xj .tokyo-catalog-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  body.xj .tokyo-catalog-tools {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+  body.xj .xj-filters {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 2px;
+    border-radius: 10px;
+  }
+  body.xj .xj-filters button {
+    padding: 0 9px;
+    font-size: 12px;
+    min-height: 36px;
+    border-radius: 8px;
+  }
+  body.xj .tokyo-search-combo {
+    height: 42px;
+    padding-left: 9px;
+    border-radius: 10px;
+  }
+  body.xj .item-search-input { font-size: 16px }
+  body.xj .item-search-input::placeholder { font-size: 13px }
+  body.xj .tokyo-catalog-tools .item-search-trigger {
+    padding: 0 9px;
+    height: 32px;
+    min-height: 32px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+  .xj-subbar {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .xj-faq {
+    padding: 4px 16px;
+    border-radius: 16px;
+  }
+}
+@media (max-width: 600px) {
+  body.xj tbody.item-list {
+    grid-template-columns: 100%;
+    gap: 10px;
+  }
+  body.xj .tokyo-commodity-table tr.xj-row {
+    padding: 14px 15px 13px;
+    border-radius: 17px;
+  }
+  .xj-tab {
+    min-height: 40px;
+    gap: 10px;
+  }
+  .xj-tab > svg:first-child {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    padding: 7px;
+  }
+  .xj-plan {
+    font-size: 17px;
+  }
+  .xj-type {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-name,
+  body.xj .tokyo-commodity-table .xj-row .xj-plain {
+    margin: 9px 0 10px;
+    padding-bottom: 9px;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  body.xj .xj-row .tokyo-commodity-price-stack {
+    min-height: 36px;
+    margin-bottom: 8px;
+    column-gap: 9px;
+  }
+  body.xj .xj-row .tokyo-commodity-price-main {
+    font-size: 24px;
+  }
+  body.xj .tokyo-commodity-table .xj-row .tokyo-commodity-action-link {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 430px) {
+  body.xj .tokyo-category-link {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  .xj-cat {
+    gap: 4px;
+  }
+  .xj-cat svg {
+    width: 15px;
+    height: 15px;
+  }
+  body.xj .xj-pick svg {
+    display: none;
+  }
+  body.xj .tokyo-searchbox svg {
+    display: none;
+  }
+}
+@media (max-width: 372px) {
+  .xj-cat svg {
+    width: 14px;
+    height: 14px;
+  }
+  body.xj .tokyo-category-link {
+    padding: 0 5px;
+  }
+  body.xj .xj-filters button {
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+  body.xj .item-search-trigger {
+    padding: 0 6px;
+  }
+  body.xj .xj-row .tokyo-commodity-price-main {
+    font-size: 22px;
+  }
+  body.xj .xj-row .tokyo-commodity-price-stack {
+    column-gap: 6px;
+  }
+}
+
+/* Keep glyphs and the pointer hit area still. Only the arrow travels. */
+@media (prefers-reduced-motion: no-preference) {
+  body.xj .item-list[style*="--from"] { --rise: 0 }
+  body.xj .tokyo-category-link,
+  body.xj .xj-filters button,
+  body.xj .item-search-trigger {
+    transition: background-color .16s var(--curve), color .16s var(--curve), box-shadow .18s var(--curve);
+  }
+  body.xj .tokyo-commodity-table tr.xj-row {
+    transition: border-color .2s var(--curve), box-shadow .24s var(--curve);
+  }
+  body.xj .tokyo-commodity-table tr.xj-row:before {
+    transition: opacity .22s var(--curve);
+  }
+  body.xj .tokyo-commodity-action-link { transition: background-color .18s var(--curve) }
+  body.xj .tokyo-commodity-action-link svg { transition: transform .22s var(--curve) }
+  @media (hover: hover) {
+    body.xj .tokyo-commodity-table tr.xj-row:hover {
+      border-color: var(--edge);
+      box-shadow: 0 14px 30px -14px #1114191f;
+    }
+    body.xj .tokyo-commodity-table tr.xj-row:hover:before {
+      opacity: 1;
+    }
+    body.xj .tokyo-commodity-table tr.xj-row:hover .tokyo-commodity-action-link {
+      background: var(--accent);
+    }
+    body.xj .tokyo-commodity-table tr.xj-row.is-reserve:hover .tokyo-commodity-action-link {
+      background: #eedfce;
+    }
+    body.xj .tokyo-commodity-table tr.xj-row:hover .tokyo-commodity-action-link svg {
+      transform: translateX(3px);
+    }
+  }
+}

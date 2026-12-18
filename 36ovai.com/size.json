@@ -1,0 +1,18 @@
+{
+  "chars": 29942,
+  "forbidden": {
+    "+": 0,
+    "&": 0,
+    "<": 0
+  },
+  "bytes": 58533,
+  "gzip": 40129,
+  "app": 18609,
+  "banner": 19,
+  "shared": 6395,
+  "tickets": 856,
+  "catalog": 1387,
+  "item": 1782,
+  "order": 888,
+  "sha256": "063fc34b7e5c545a391334884f197c8e08b515248c626c7fd932da5cfcf73541"
+}

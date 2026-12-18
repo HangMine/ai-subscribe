@@ -1,0 +1,10 @@
+{
+  "brand": "kiki",
+  "item": true,
+  "monthly": {
+    "ChatGPT Plus": 20,
+    "ChatGPT Go": 8,
+    "Claude Pro": 20
+  },
+  "rate": "https://api.frankfurter.dev/v2/rate/USD/CNY"
+}

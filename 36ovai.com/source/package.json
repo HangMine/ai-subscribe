@@ -1,0 +1,16 @@
+{
+  "name": "kiki-atelier-storefront",
+  "version": "8.2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node build.cjs && node --check dist/tokyo.js"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "terser": "5.51.4"
+  }
+}

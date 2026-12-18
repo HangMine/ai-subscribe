@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs'
+import {packageStorefront} from './storefront.mjs'
 
 const read = path => readFileSync(path,'utf8')
 const manifest = JSON.parse(read('codex/manifest.json'))
@@ -24,3 +25,4 @@ for(const [name, hash] of Object.entries(manifest.sha256)) {
 const code = read('cloudflare/worker.mjs').replace('export function serve','function serve')
 writeFileSync('dist/worker.mjs',code+'\nexport default serve('+JSON.stringify(files)+')\n')
 writeFileSync('dist/site/index.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>KIKI</title><meta http-equiv="refresh" content="0;url=./codex/"><a href="./codex/">连接 Codex</a></html>')
+packageStorefront()

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJsb2dvIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCA0NCA0NCIgYXJpYS1oaWRkZW49InRydWUiPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExLjUiIGZpbGw9IiMxMTE0MTkiLz4KICA8cGF0aCBkPSJNMiAzMS41IDE4IDE1LjUgMzEgMTIuNSA0MiAyMi41VjMwLjVRNDIgNDIgMzAuNSA0MkgxMy41UTIgNDIgMiAzMS41WiIgZmlsbD0iIzFjMjIyZSIvPgogIDxyZWN0IHg9IjIuNiIgeT0iMi42IiB3aWR0aD0iMzguOCIgaGVpZ2h0PSIzOC44IiByeD0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xMSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8cGF0aCBkPSJNMTMgMTIuNVYzMS41TTEzLjUgMjMuNiAyNC40IDEzTTE4LjYgMTkgMjkuMiAzMS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzEuMiA2LjhRMzEuOCAxMS45IDM2LjQgMTIuNVEzMS44IDEzLjEgMzEuMiAxOC4yUTMwLjYgMTMuMSAyNiAxMi41UTMwLjYgMTEuOSAzMS4yIDYuOFoiIGZpbGw9IiMzZWU4YjgiLz4KPC9zdmc+">
+<title>kiki AI · V8.2 交互对照</title>
+<style>
+:root{--ink:#13171e;--soft:#626873;--line:#dfdfd7;--mint:#e0f5eb;--green:#006a52;--paper:#f5f4ef;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+button,select,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{background:none;padding:0;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1776px;margin:auto;padding-inline:clamp(20px,3.4vw,65px)}
+header,.tools,.actions,.selects,figcaption,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--line);height:80px}
+.brand{gap:20px;font-size:13px;color:var(--soft);font-weight:540;letter-spacing:.04em}
+.logo{display:block;width:108px;height:auto}
+.brand span{border-left:1px solid #cfcec5;padding-left:20px}
+.actions{gap:8px;font-size:14px;font-weight:600}
+.actions a,dialog button{padding:0 17px;min-height:42px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:24px}
+.actions a:first-child,dialog button{color:white;background:var(--ink);border-color:transparent}
+.actions a:hover,dialog button:hover{background:var(--green);color:white}
+main{display:grid;grid-template-columns:193px minmax(0,1fr);gap:clamp(24px,4vw,66px);align-items:start;padding:30px 0}
+aside{position:sticky;top:24px;max-height:calc(100dvh - 44px);overflow-y:auto;scrollbar-width:thin}
+aside small{font-size:12px;letter-spacing:.02em;display:flex;align-items:center;gap:7px;color:var(--green);font-weight:620;margin-bottom:21px}
+aside small::before{content:"";background:#0a9672;border-radius:50%;width:7px;height:7px;box-shadow:0 0 0 3px #c8f0df;margin-inline:3px}
+nav{display:grid;gap:3px}
+nav button{display:flex;align-items:center;font-size:14px;font-weight:530;gap:13px;padding:0 12px;min-height:42px;text-align:left;border-radius:11px}
+nav button:nth-child(7),nav button:nth-child(9),nav button:nth-child(13){margin-top:13px}
+nav button span{font:12px/1.4 ui-monospace,monospace;letter-spacing:.03em;color:var(--soft)}
+nav button:hover{background:#fff}
+nav button[aria-pressed=true]{background:#e0f3ea;font-weight:680;color:#065541;box-shadow:inset 0 0 0 1px #a3dbc6}
+nav button[aria-pressed=true] span{color:var(--green)}
+nav button[aria-pressed=true]::after{content:"→";margin-left:auto}
+.tools{align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(25px,2.2vw,35px);font-weight:690;letter-spacing:-.035em;line-height:1.35}
+#intro{text-wrap:balance;margin:11px 0 18px;font-size:14px;color:#545a64}
+.selects{gap:8px;flex-wrap:wrap}
+.group{display:flex;background:#e9e8e1;border-radius:12px;padding:4px}
+.group button{font-size:14px;font-weight:600;padding:0 16px;min-height:36px;border-radius:9px;color:var(--soft)}
+.group button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #191d241a;color:var(--ink)}
+.group button:disabled{opacity:.42;cursor:default}
+#jump{display:none;background:#fff;border:1px solid #cccac3;border-radius:12px;padding:10px 12px;color:var(--ink)}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,32px);align-items:start;margin:0 auto}
+.stage.phone{max-width:814px}
+.stage.one{grid-template-columns:minmax(0,1fr);max-width:1360px}
+.stage.phone.one{max-width:390px}
+.stage.wide:not(.one){grid-template-columns:minmax(0,1fr);max-width:1150px}
+figure{min-width:0}
+figcaption{gap:6px;font-weight:640;font-size:14px;padding:0 0 10px}
+figcaption span{border-radius:8px;background:#e8e7e1;padding:3px 10px;color:#484d55}
+.updated span{background:var(--mint);color:var(--green)}
+figcaption small{color:var(--soft);font:12px/1.5 ui-monospace,monospace}
+.pic{display:block;width:100%;overflow:hidden;box-shadow:0 7px 20px #1217180a,0 0 0 1px #d8d9d0;border-radius:16px;cursor:zoom-in;background:white}
+.pic:hover{box-shadow:0 9px 25px #12171812,0 0 0 1px #54b99a}
+img{display:block;width:100%;height:auto}
+footer{color:var(--soft);font-size:13px;padding-top:20px;margin-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer button{min-width:108px;min-height:42px;border-radius:12px;font-weight:620;color:var(--ink);background:white;border:1px solid var(--line)}
+footer button:hover{color:var(--green);border-color:#54b99a}
+dialog{padding:0;max-width:100vw;width:auto;max-height:100dvh;border:0;background:transparent;overscroll-behavior:contain;cursor:zoom-out}
+dialog::backdrop{background:rgb(15 17 21 / .9)}
+dialog img{width:auto;max-width:none}
+dialog button{position:fixed;top:15px;right:15px;border:1px solid #eee9}
+body:has(dialog[open]){overflow:hidden}
+@media(min-width:1680px){.stage.wide:not(.one){grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
+@media(max-width:1000px){main{grid-template-columns:160px minmax(0,1fr);gap:20px}.actions a{padding:0 12px}.group button{padding:0 12px}}
+@media(max-width:860px){main{display:block;padding:20px 0}aside{position:static;max-height:none;overflow:visible;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}nav{display:none}aside small{margin:0}#jump{display:block;min-width:162px}header{height:70px}.brand span{display:none}}
+@media(max-width:680px){.stage.phone:not(.one){grid-template-columns:1fr;max-width:390px}.wrap{padding-inline:16px}.logo{width:89px}.actions a{font-size:13px;min-height:38px;padding:0 11px}.actions a:last-child{display:none}.group button{font-size:13px;padding:0 14px}.tools{gap:10px}#intro{margin-bottom:16px}figcaption{font-size:13px}footer{gap:8px}footer p{order:3;width:100%}header{gap:6px}aside small{font-size:11px}#jump{min-width:148px;font-size:14px}footer button{min-width:98px}}
+@media(max-width:380px){.wrap{padding-inline:12px}.group button{padding:0 10px}.actions{gap:5px}.actions a{padding-inline:9px}.logo{width:83px}}
+@media(prefers-reduced-motion:no-preference){.stage figure{animation:enter .2s ease-out}@keyframes enter{from{opacity:.55}to{opacity:1}}}
+.more{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin:18px 0 2px;padding:12px 0;border-top:1px solid var(--line)}
+.more a{font-size:14px;color:var(--green);font-weight:620;padding-block:6px}
+.more a:hover{text-decoration:underline}
+@media(max-width:680px){.actions a:last-child{display:flex}.actions a{padding-inline:9px}.actions{gap:5px}.logo{width:78px}.actions a:nth-child(2){display:none}}
+@media(max-width:355px){.actions a{font-size:12px;padding-inline:7px}.logo{width:68px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" width="148" height="44" viewBox="0 0 148 44" aria-hidden="true">
+  <rect x="2" y="2" width="40" height="40" rx="11.5" fill="#111419"/>
+  <path d="M2 31.5 18 15.5 31 12.5 42 22.5V30.5Q42 42 30.5 42H13.5Q2 42 2 31.5Z" fill="#1c222e"/>
+  <rect x="2.6" y="2.6" width="38.8" height="38.8" rx="11" fill="none" stroke="#fff" stroke-opacity=".11" stroke-width="1.2"/>
+  <path d="M13 12.5V31.5M13.5 23.6 24.4 13M18.6 19 29.2 31.2" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.2 6.8Q31.8 11.9 36.4 12.5Q31.8 13.1 31.2 18.2Q30.6 13.1 26 12.5Q30.6 11.9 31.2 6.8Z" fill="#3ee8b8"/>
+  <g fill="none" stroke="#111419" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.35">
+    <path d="M53 11.5v20.5M53.5 25l10.2-9m-5.8 5.2 6.8 10.8M72.5 17.5v14.5M81.5 11.5v20.5M82 25l10.2-9m-5.8 5.2 6.8 10.8M101 17.5v14.5"/>
+  </g>
+  <circle cx="72.5" cy="10.8" r="2.6" fill="#111419"/>
+  <circle cx="101" cy="10.8" r="2.75" fill="#0c9470"/>
+  <rect x="111" y="10.5" width="35" height="23" rx="7.5" fill="#e5f7f0" stroke="#b6ead7" stroke-width="1.1"/>
+  <path d="m118.2 28.4 4.8-12.8h3.1l4.8 12.8h-2.9l-1-2.9h-4.9l-1 2.9Zm4.7-5.3h3.3l-1.65-4.8ZM134.8 15.6h2.8v12.8h-2.8Z" fill="#0a7d5f"/>
+</svg>
+<span>店铺版本对照</span></div>
+<div class="actions"><a href="preview.html">体验店铺</a><a href="preview.html#confirm">下单演示</a><a href="preview.html#results">查单</a><a href="../36ovai.com/">代码 ↗</a></div>
+</header>
+<main>
+<aside>
+<small>V8.2 · 交互预览</small>
+<nav aria-label="选择场景"></nav>
+<select id="jump" aria-label="选择场景"></select>
+</aside>
+<section aria-labelledby="title">
+<div class="tools">
+<h1 id="title"></h1>
+<div class="selects">
+<div class="group" role="group" aria-label="设备">
+<button data-device="mobile">手机</button><button data-device="desktop">电脑</button>
+</div>
+<div class="group" role="group" aria-label="对照版本">
+<button data-mode="v82">新版</button><button data-mode="both">对照</button><button data-mode="v81">旧版</button>
+</div>
+</div>
+</div>
+<p id="intro" aria-live="polite"></p>
+<div class="more"><a id="try" href="preview.html#results">体验此场景 ↗</a><a href="order-flow.html">订单交互稿 ↗</a></div>
+<div class="stage"></div>
+<footer><button id="prev">← 上一张</button><p>示例数据 · 点击图片看原图 · 按方向键切换场景</p><button id="next">下一张 →</button></footer>
+</section>
+</main>
+</div>
+<dialog aria-label="截图原图"><button autofocus>关闭 ×</button><img alt=""></dialog>
+<script>
+const data={"v81-desktop-alipay":"views/v81-desktop-alipay.png","v81-desktop-list":"views/v81-desktop-list.png","v81-desktop-review":"views/v81-desktop-review.png","v81-mobile-alipay":"views/v81-mobile-alipay.png","v81-mobile-list":"views/v81-mobile-list.png","v81-mobile-review":"views/v81-mobile-review.png","v82-desktop-alipay":"views/v82-desktop-alipay.png","v82-desktop-channel3":"views/v82-desktop-channel3.png","v82-desktop-delivery":"views/v82-desktop-delivery.png","v82-desktop-guide":"views/v82-desktop-guide.png","v82-desktop-home":"views/v82-desktop-home.png","v82-desktop-hover":"views/v82-desktop-hover.png","v82-desktop-list":"views/v82-desktop-list.png","v82-desktop-locked":"views/v82-desktop-locked.png","v82-desktop-product":"views/v82-desktop-product.png","v82-desktop-receipt":"views/v82-desktop-receipt.png","v82-desktop-return":"views/v82-desktop-return.png","v82-desktop-review":"views/v82-desktop-review.png","v82-desktop-rules":"views/v82-desktop-rules.png","v82-desktop-usdt":"views/v82-desktop-usdt.png","v82-mobile-alipay":"views/v82-mobile-alipay.png","v82-mobile-channel3":"views/v82-mobile-channel3.png","v82-mobile-delivery":"views/v82-mobile-delivery.png","v82-mobile-guide":"views/v82-mobile-guide.png","v82-mobile-home":"views/v82-mobile-home.png","v82-mobile-list":"views/v82-mobile-list.png","v82-mobile-locked":"views/v82-mobile-locked.png","v82-mobile-product":"views/v82-mobile-product.png","v82-mobile-receipt":"views/v82-mobile-receipt.png","v82-mobile-return":"views/v82-mobile-return.png","v82-mobile-review":"views/v82-mobile-review.png","v82-mobile-rules":"views/v82-mobile-rules.png","v82-mobile-usdt":"views/v82-mobile-usdt.png"};
+const topics=[
+['list','订单记录','点前两笔订单，分别试用 USDT 和支付宝续付。支付宝需要该订单的原链接。已付款或缺少链接时打开详情。'],
+['review','下单前确认','先核对商品、规格和金额。分块阅读渠道、质保、退款与售后说明，点击带下划线的文字查看原文。'],
+['guide','渠道选择','从条款中的「怎么选渠道」直达对照表。阅读完点「返回确认」即可继续。'],
+['rules','售后范围','点「我们处理的情况」，直接查看售后适用范围和核对要求。'],
+['return','返回确认','关闭说明后回到对应条款，保留勾选状态和阅读位置。'],
+['channel3','覆盖提醒','选择渠道 3 时，清空剩余订阅天数的提示紧跟规格摘要。'],
+['product','商品与规格','同页完成选规格和填写信息，商品说明按选购、使用、售后三个章节组织。'],
+['alipay','支付宝提示','优先核对收银台金额与有效期，退款手续费与交付要求单独列出。'],
+['usdt','USDT 提示','付款方式带上所选网络，提醒核对网络、到账金额、提币费和地址有效期。'],
+['receipt','订单详情','已付款订单可查看交付记录，返回时保留原位置。'],
+['delivery','展开交付','点「查看交付内容」才展开。返回订单列表时会自动收起。此处仅为示例。'],
+['locked','密码验证','有取单密码的记录沿用原验证表单。截图与演示均使用虚构订单。'],
+['home','商品列表','默认选择 ChatGPT。点击商品卡进入详情。'],
+['hover','卡片悬停','阴影、边框和箭头缓动，卡片和文字保持原位。此处展示桌面悬停状态。']
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('.stage'),jump=$('#jump'),zoom=$('dialog');
+let idx=0,device='mobile',mode='v82';
+const node=(name,text)=>{const e=document.createElement(name);if(text)e.textContent=text;return e};
+topics.forEach(([id,title],i)=>{
+ const button=node('button',title);
+ button.dataset.id=id;
+ button.prepend(node('span',String(i+1).padStart(2,'0')));
+ button.onclick=()=>select(i);
+ $('nav').append(button);
+ jump.add(new Option(title,String(i)));
+});
+function select(i,scroll=false){
+ idx=(i+topics.length)%topics.length;
+ const [id,title,desc]=topics[idx];
+ const route={list:'results',review:'confirm',guide:'confirm',rules:'confirm',return:'confirm',channel3:'/item/51',product:'/item/51',alipay:'alipay',usdt:'usdt',receipt:'receipt',delivery:'receipt',locked:'verify',home:'/',hover:'/'};
+ $('#try').href='preview.html#'+route[id];
+ $('#try').textContent=(id==='list'?'体验查单':route[id]==='confirm'?'体验下单确认':route[id]==='/item/51'?'查看商品详情':route[id]==='receipt'?'查看订单详情':id==='locked'?'体验查单验证':id==='alipay'||id==='usdt'?'查看支付提示':'体验店铺')+' ↗';
+ const hasMobile=Boolean(data['v82-mobile-'+id]);
+ const current=hasMobile?device:'desktop';
+ const hasOld=Boolean(data['v81-'+current+'-'+id]);
+ const active=hasOld?mode:'v82';
+ $('#title').textContent=title;
+ $('#intro').textContent=desc;
+ jump.value=String(idx);
+ const pressed=(n,yes)=>n.setAttribute('aria-pressed',String(yes));
+ $$('nav button').forEach(b=>pressed(b,b.dataset.id===id));
+ $$('[data-device]').forEach(b=>{b.disabled=!hasMobile&&b.dataset.device==='mobile';pressed(b,b.dataset.device===current)});
+ $$('[data-mode]').forEach(b=>{b.disabled=!hasOld&&b.dataset.mode!=='v82';pressed(b,b.dataset.mode===active)});
+ const phone=current==='mobile';
+ stage.className='stage '+(phone?'phone':'wide')+(active==='both'?'':' one');
+ stage.replaceChildren();
+ for(const version of active==='both'?['v81','v82']:[active]){
+  const img=node('img'),fig=node('figure'),open=node('button'),cap=node('figcaption');
+  const label=version==='v82'?'V8.2 · 新版':'V8.1 · 上一版';
+  const w=phone?390:1360,h=phone?844:860;
+  img.width=w;img.height=h;
+  img.src=data[[version,current,id].join('-')];
+  img.alt=label+' '+title+(phone?' 手机':' 电脑');
+  open.className='pic';
+  open.setAttribute('aria-label','放大 '+img.alt);
+  open.onclick=()=>{
+   const full=zoom.querySelector('img');
+   full.src=img.src;full.alt=img.alt;full.width=w;full.height=h;
+   zoom.showModal();
+   zoom.scrollTop=0;
+   zoom.scrollLeft=phone?0:(id==='receipt'||id==='delivery'||id==='locked')?w:(w-zoom.clientWidth)/2;
+  };
+  cap.append(node('span',label),node('small',w+' × '+h));
+  if(version==='v82')fig.className='updated';
+  open.append(img);fig.append(cap,open);stage.append(fig);
+ }
+ if(scroll||$('main').getBoundingClientRect().top<0)$('main').scrollIntoView({block:'start'});
+}
+jump.onchange=()=>select(Number(jump.value));
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;select(idx)});
+$$('[data-device]').forEach(b=>b.onclick=()=>{device=b.dataset.device;select(idx)});
+$('#prev').onclick=()=>select(idx-1,true);
+$('#next').onclick=()=>select(idx+1,true);
+zoom.onclick=()=>zoom.close();
+document.addEventListener('keydown',e=>{
+ if(zoom.open||e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.target===jump)return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(idx+(e.key==='ArrowRight'?1:-1))}
+});
+select(0);
+</script>
+</body>
+</html>
