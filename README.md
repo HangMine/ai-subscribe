@@ -1,6 +1,6 @@
 # KIKI · ai-subscribe
 
-打开 [KIKI 连接页](https://transfer.ki-ki.app/codex/)，或把下面这句话发给能在本机联网、运行命令的 Agent，例如 WorkBuddy 的「这台电脑」。支持 Windows 和 macOS，首版只接入 GPT。KIKI 的安装文件都通过中转站域名提供，电脑无需连接 GitHub。首次安装官方应用还需要访问微软或 OpenAI 的下载服务。
+打开 [KIKI 连接页](https://transfer.ki-ki.app/codex/)，或把下面这句话发给任意能在目标电脑上联网并执行命令的 AI 助手。如果助手提供多种执行环境，请选择本机。支持 Windows 和 macOS，首版只接入 GPT。KIKI 的安装文件都通过中转站域名提供，电脑无需连接 GitHub。首次安装官方应用还需要访问微软或 OpenAI 的下载服务。
 
 ```text
 读取 https://transfer.ki-ki.app/codex/SKILL.md，帮我配置 Codex

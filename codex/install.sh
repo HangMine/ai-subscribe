@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 umask 077
-Release=v0.1.1
+Release=v0.1.2
 amd64=242dca93ac944832d3b418f7a97320d732d27366c60ae2a6a629a82f26214077
 arm64=fb1a8091d784399aba09db6d4814eadcdb159b7eb52fe8d15435596a9c99606f
 if [[ "$(uname -s)" != Darwin ]]; then echo '请在 macOS 本机运行。' >&2; exit 1; fi

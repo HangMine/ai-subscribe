@@ -26,7 +26,7 @@ details{padding:22px 0;border-bottom:1px solid #d9dfd4}summary{cursor:pointer;fo
 <section>
 <div class="badge">WINDOWS &nbsp; / &nbsp; macOS</div>
 <h1>一句话，<br>连接 <em>Codex</em></h1>
-<p>把提示词发给这台电脑上的 AI 助手。它会帮你安装或打开 Codex，用 KIKI 接入 GPT。</p>
+<p>把提示词发给能在这台电脑上联网并执行命令的 AI 助手。它会帮你安装或打开 Codex，用 KIKI 接入 GPT。</p>
 </section>
 <article>
 <div class="top"><strong>选择登录方式</strong><div class="tabs"><button aria-pressed="true" id="api">API Key</button><button aria-pressed="false" id="account">中转站账号</button></div></div>
@@ -35,7 +35,7 @@ details{padding:22px 0;border-bottom:1px solid #d9dfd4}summary{cursor:pointer;fo
 <p class="hint" id="hint">请在专用输入框或本机页面填写密钥，勿发到聊天框。</p>
 </article></div>
 <div class="instructions">
-<div class="step"><b>1</b><div><strong>粘贴提示词</strong><p>在 WorkBuddy 选择「这台电脑」，粘贴并发送。</p></div></div>
+<div class="step"><b>1</b><div><strong>粘贴提示词</strong><p>如果 AI 助手提供多种执行环境，选择本机后再发送提示词。</p></div></div>
 <div class="step"><b>2</b><div><strong>按提示完成授权</strong><p>退出已打开的 Codex。确认安装和服务商切换后，安全输入 Key。</p></div></div>
 <div class="step"><b>3</b><div><strong>等待连接验证</strong><p>一次 GPT 请求可能产生少量费用。验证成功会打开 Codex。</p></div></div>
 </div>
@@ -50,7 +50,7 @@ details{padding:22px 0;border-bottom:1px solid #d9dfd4}summary{cursor:pointer;fo
 </main>
 <footer><span>模型请求会经 transfer.ki-ki.app 转发，可能包含项目内容。</span><a href="https://transfer.ki-ki.app/codex/manifest.json" rel="noreferrer">查看文件校验值 ↗</a></footer>
 <script>
-const pins='PS_SHA=585d2e19e207ebb12970909631b37f29d188851900ce41a808769b7d322d4838 SH_SHA=fa873b47773077febca7829a8e4f1f0aad9b891a6d924759d8285323c4d2cb2d Release=v0.1.1'.split(' ').map(v=>v.split('=')[1])
+const pins='PS_SHA=ebf3e7c3aaea82ae5af688d7d2d4c4611579300af500708b55cf7612533ffe1b SH_SHA=3c5c5eda29e16b4264c623dbd36bcb0d9697ba45016b4c9c85538b9ee888e2e2 Release=v0.1.2'.split(' ').map(v=>v.split('=')[1])
 const base='https://transfer.ki-ki.app/codex/'
 const el=id=>document.getElementById(id)
 let account=false

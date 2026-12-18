@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $Pins = ConvertFrom-StringData @'
-Release=v0.1.1
+Release=v0.1.2
 amd64=13b0c99aadad510f303c1a7274bd8c87e07295547122d289d0e0b5e0dd850c88
 arm64=f4c8810cb1f6d46c6b8978c433994c84ae1b365fb4014207055892c4bf8c7099
 '@

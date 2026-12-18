@@ -5,7 +5,9 @@ description: 在 Windows 或 macOS 本机安装、配置或修复 Codex 桌面�
 
 # 用 KIKI 连接 Codex
 
-在用户的电脑执行。WorkBuddy 要选「这台电脑」。云电脑、远程容器、WSL 或没有本机权限时，不要在该环境安装。给用户 [连接页](https://transfer.ki-ki.app/codex/)，让他们选择自己的系统。无法读取网页时直接展示该地址。不要要求完全访问、关闭系统保护或把密钥发到对话里。
+任何能联网并在目标电脑上执行命令的 AI 助手都可以使用本 Skill。执行前确认当前环境是用户要配置 Codex 的 Windows 或 macOS 本机。如果客户端支持切换执行环境，请选择本机。
+
+如果只能在云电脑、远程容器或 WSL 中执行，或没有本机权限，请停止安装并提供 [连接页](https://transfer.ki-ki.app/codex/)，让用户按自己的系统选择手动安装命令。无法读取网页时直接展示该地址。不要要求完全访问、关闭系统保护或把密钥发到对话里。
 
 ## 1. 确定操作
 
@@ -28,8 +30,8 @@ description: 在 Windows 或 macOS 本机安装、配置或修复 Codex 桌面�
 仅当用户明确指定「使用 GitHub 备用源」时，从 `https://hangmine.github.io/ai-subscribe/codex/` 获取同版脚本并校验，Windows 追加 `-Mirror`，macOS 将 `--mirror` 放在脚本后的第一个参数。普通安装和账号模式都不自动切换。
 
 ```text
-PS_SHA=585d2e19e207ebb12970909631b37f29d188851900ce41a808769b7d322d4838
-SH_SHA=fa873b47773077febca7829a8e4f1f0aad9b891a6d924759d8285323c4d2cb2d
+PS_SHA=ebf3e7c3aaea82ae5af688d7d2d4c4611579300af500708b55cf7612533ffe1b
+SH_SHA=3c5c5eda29e16b4264c623dbd36bcb0d9697ba45016b4c9c85538b9ee888e2e2
 ```
 
 - Windows 下载 `install.ps1`，用 `Get-FileHash -Algorithm SHA256` 对比 PS_SHA，运行 `powershell.exe -NoProfile -File <本机脚本路径> -Action install`。若由程序引导登录追加 `-Account`，若客户端安全交付了临时文件追加 `-SecretFile <私密文件路径>`。
