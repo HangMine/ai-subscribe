@@ -20,7 +20,7 @@ test('packed Worker returns exact files, including LF endings',async()=>{
     const req=new Request(base+path)
     const res=await worker.fetch(req)
     assert.equal(res.status,200)
-    assert.equal(await res.text(), readFileSync('codex/'+(path||'index.html'),'utf8'))
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), readFileSync('codex/'+(path||'index.html')))
     assert.equal(await (await worker.fetch(new Request(req,{method:'HEAD'}))).text(),'')
   }
 })
@@ -93,4 +93,18 @@ test('single file edition isolates the server fetch, rejects redirects, HTML and
     assert.equal(rejected.status,502)
     assert.equal(rejected.headers.get('location'),null)
   }
+})
+
+test('native scripts are pinned and never fetch a KIKI executable or weaken policy',()=>{
+  const skill = readFileSync('codex/SKILL.md','utf8')
+  const {version,sha256} = JSON.parse(readFileSync('codex/manifest.json','utf8'))
+  for (const [name,pin] of [['install.ps1','PS_SHA'],['install.sh','SH_SHA']]) {
+    const source = readFileSync('codex/'+name,'utf8')
+    assert.ok(skill.includes(pin+'='+sha256[name]))
+    assert.ok(source.includes('Release='+version))
+    assert.ok(source.includes('https://transfer.ki-ki.app/v1'))
+    assert.ok(source.includes('[model_providers.kiki_native.auth]'))
+    assert.doesNotMatch(source,/codex\/bin|kiki-(windows|darwin)|Invoke-WebRequest|ExecutionPolicy|Unblock-File|OPENAI_API_KEY|auth\.json/i)
+  }
+  assert.ok(readFileSync('codex/install.ps1').subarray(0,3).equals(Buffer.from([0xef,0xbb,0xbf])))
 })

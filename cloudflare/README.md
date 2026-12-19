@@ -1,6 +1,6 @@
 # Cloudflare 安装文件发布
 
-连接页、提示词、Skill、脚本和 4 个安装程序全部使用 `transfer.ki-ki.app`。用户端默认不连 GitHub。推荐部署完整的 `cloudflare.zip`，所有文件都在 Cloudflare 托管。仅为下列 10 个 HTTPS 路径配置精确路由，其余路径仍由中转站处理。请求带查询参数时可能直接回源，请使用原始链接。
+连接页、提示词、Skill、系统原生脚本和 4 个旧版兼容文件全部使用 `transfer.ki-ki.app`。新用户只下载对应系统的脚本，4 个二进制文件仅保留给旧链接。用户端默认不连 GitHub。推荐部署完整的 `cloudflare.zip`，所有文件都在 Cloudflare 托管。仅为下列 10 个 HTTPS 路径配置精确路由，其余路径仍由中转站处理。请求带查询参数时可能直接回源，请使用原始链接。
 
 ```text
 https://transfer.ki-ki.app/codex/
@@ -63,7 +63,7 @@ npx wrangler@4 deploy
 
 ### 使用 Wrangler
 
-从源码构建时，先按仓库 README 生成版本对应的二进制及清单。然后在源码根目录执行。仅在已授权目标区域时部署。
+从源码构建时，先按仓库 README 复用旧版兼容文件，重新生成脚本、Skill、引导页的校验清单。然后在源码根目录执行。仅在已授权目标区域时部署。
 
 ```sh
 node tools/package.mjs

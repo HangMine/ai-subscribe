@@ -28,6 +28,10 @@ jobs:
       - run: node tools/package.mjs --worker-only
       - run: node --test tests/worker.test.mjs
       - run: bash -n codex/install.sh
+      - if: runner.os == 'Windows'
+        run: node --test tests/native.test.mjs
+      - if: runner.os == 'macOS'
+        run: /bin/bash tests/native.sh
       - shell: pwsh
         run: |
           $errors = $null

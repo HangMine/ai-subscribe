@@ -26,31 +26,31 @@ details{padding:22px 0;border-bottom:1px solid #d9dfd4}summary{cursor:pointer;fo
 <section>
 <div class="badge">WINDOWS &nbsp; / &nbsp; macOS</div>
 <h1>一句话，<br>连接 <em>Codex</em></h1>
-<p>把提示词发给能在这台电脑上联网并执行命令的 AI 助手。它会帮你安装或打开 Codex，用 KIKI 接入 GPT。</p>
+<p>把提示词发给 WorkBuddy 或其他能在本机执行命令的 AI 助手。配置一次，以后从桌面打开 Codex 即可使用 KIKI。</p>
 </section>
 <article>
-<div class="top"><strong>选择登录方式</strong><div class="tabs"><button aria-pressed="true" id="api">API Key</button><button aria-pressed="false" id="account">中转站账号</button></div></div>
+<div class="top"><strong>选择密钥来源</strong><div class="tabs"><button aria-pressed="true" id="api">API Key</button><button aria-pressed="false" id="account">中转站账号</button></div></div>
 <pre id="prompt" aria-live="polite"></pre>
 <button class="copy" data-copy="prompt"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M3 13V5a2 2 0 0 1 2-2h8"/></svg><span aria-live="polite">复制提示词</span></button>
-<p class="hint" id="hint">请在专用输入框或本机页面填写密钥，勿发到聊天框。</p>
+<p class="hint" id="hint">只在本机密码框填写 API Key，请勿发到聊天里。</p>
 </article></div>
 <div class="instructions">
-<div class="step"><b>1</b><div><strong>粘贴提示词</strong><p>如果 AI 助手提供多种执行环境，选择本机后再发送提示词。</p></div></div>
-<div class="step"><b>2</b><div><strong>按提示完成授权</strong><p>退出已打开的 Codex。确认安装和服务商切换后，安全输入 Key。</p></div></div>
-<div class="step"><b>3</b><div><strong>等待连接验证</strong><p>一次 GPT 请求可能产生少量费用。验证成功会打开 Codex。</p></div></div>
+<div class="step"><b>1</b><div><strong>粘贴提示词</strong><p>选择本机执行。还没安装 Codex 时，助手会给你官方下载链接。</p></div></div>
+<div class="step"><b>2</b><div><strong>输入 API Key</strong><p>完全退出 Codex。确认切换到 KIKI 后，在系统弹窗里粘贴密钥。</p></div></div>
+<div class="step"><b>3</b><div><strong>打开 Codex</strong><p>验证会发一次 GPT 请求，可能产生少量费用。成功后打开 Codex，新建对话。</p></div></div>
 </div>
 <details id="manual">
 <summary>AI 助手无法操作本机？</summary>
 <p>选择系统，复制命令并在对应应用中执行。命令会从 transfer.ki-ki.app 下载并校验安装文件。运行前可查看 <a href="https://transfer.ki-ki.app/codex/install.ps1">Windows 脚本</a> 或 <a href="https://transfer.ki-ki.app/codex/install.sh">macOS 脚本</a>。</p>
 <select id="os" aria-label="操作系统"><option value="win">Windows · PowerShell</option><option value="mac">macOS · 终端</option></select>
 <pre id="cmd"></pre><button class="copy" data-copy="cmd"><span aria-live="polite">复制本机命令</span></button>
-<p>如果系统限制运行脚本，请联系管理员。请勿关闭安全保护。如果打开了官方安装页，安装完成后再次运行该命令。</p>
+<p>如果系统限制运行脚本，请联系管理员。请勿关闭安全保护。未安装 Codex？请先获取 <a href="https://apps.microsoft.com/detail/9plm9xgg6vks">Windows 版</a> 或 <a href="https://chatgpt.com/download/">Mac 版</a>，完全退出后重新运行命令。</p>
 </details>
 <details><summary>如何更换密钥或恢复原配置？</summary><p>把提示词里的「配置 Codex」改成「更换 Codex 的 Key」「诊断 Codex」「修复 Codex」或「恢复 Codex 原配置」。诊断仅检查本机，不发送模型请求。</p></details>
 </main>
 <footer><span>模型请求会经 transfer.ki-ki.app 转发，可能包含项目内容。</span><a href="https://transfer.ki-ki.app/codex/manifest.json" rel="noreferrer">查看文件校验值 ↗</a></footer>
 <script>
-const pins='PS_SHA=ebf3e7c3aaea82ae5af688d7d2d4c4611579300af500708b55cf7612533ffe1b SH_SHA=3c5c5eda29e16b4264c623dbd36bcb0d9697ba45016b4c9c85538b9ee888e2e2 Release=v0.1.2'.split(' ').map(v=>v.split('=')[1])
+const pins='PS_SHA=2e1713cf100220089e211fb838d276e792f2b90a9ed6843b1437c87972da170a SH_SHA=581f6781a22e59d9d19e972392388550e830959f548a7084e549327c1db678b5 Release=v0.1.3'.split(' ').map(v=>v.split('=')[1])
 const base='https://transfer.ki-ki.app/codex/'
 const el=id=>document.getElementById(id)
 let account=false
@@ -58,8 +58,8 @@ function render(){
   el('api').setAttribute('aria-pressed',!account)
   el('account').setAttribute('aria-pressed',account)
   el('prompt').textContent='读取 '+base+'SKILL.md，'+(account?'使用中转站账号':'')+'帮我配置 Codex'
-  el('hint').textContent=account?'在 KIKI 网页自行登录，复制密钥。无需把密码发给助手。':'请在专用输入框或本机页面填写密钥，勿发到聊天框。'
-  const win="$f=Join-Path ([IO.Path]::GetTempPath()) (([guid]::NewGuid().ToString())+'.ps1'); try {Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -ErrorAction Stop '"+base+"install.ps1' -OutFile $f; if ((Get-FileHash $f).Hash -ne '"+pins[0]+"') {throw 'Checksum mismatch'}; & $f"+(account?' -Account':'')+"} finally {Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue}"
+  el('hint').textContent=account?'在 KIKI 网页自行登录，复制密钥。无需把密码发给助手。':'只在本机密码框填写 API Key，请勿发到聊天里。'
+  const win="$f=Join-Path ([IO.Path]::GetTempPath()) (([guid]::NewGuid().ToString())+'.ps1'); try {Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -ErrorAction Stop '"+base+"install.ps1' -OutFile $f; if ((Get-FileHash $f).Hash -ne '"+pins[0]+"') {throw 'Checksum mismatch'}; powershell.exe -NoProfile -STA -File $f"+(account?' -Account':'')+"; if ($LASTEXITCODE -ne 0) {throw 'Setup stopped'} } finally {Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue}"
   const mac="(set -e; f=$(mktemp -t kiki); trap 'rm -f -- \"$f\"' EXIT; /usr/bin/curl --disable --proto '=https' -fsS '"+base+"install.sh' -o \"$f\"; echo \""+pins[1]+"  $f\" | /usr/bin/shasum -a 256 -c -; /bin/bash \"$f\""+(account?' -account':'')+")"
   el('cmd').textContent=el('os').value==='win'?win:mac
 }

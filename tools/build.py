@@ -1,4 +1,4 @@
-"""Build all public installers and pin their hashes. Run from the repo root."""
+"""Pin native scripts and keep the legacy binary routes intact."""
 import argparse
 import hashlib
 import json
@@ -39,6 +39,10 @@ with ThreadPoolExecutor(max_workers=2) as executor:
 
 if args.only_bin:
     raise SystemExit(0)
+if args.reuse:
+    previous = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["sha256"]
+    if any(previous.get(name) != value for name, value in files.items()):
+        raise ValueError("Changed legacy asset in dist/")
 
 def pin(name, replacements):
     path = folder / name
@@ -51,12 +55,8 @@ def pin(name, replacements):
     path.write_text(content, encoding="utf-8", newline="\n")
     files[name] = checksum(path)
 
-for system, script in [("windows", "install.ps1"), ("darwin", "install.sh")]:
-    suffix = ".exe" if system == "windows" else ""
-    values = {"Release": args.version}
-    for arch in ("amd64", "arm64"):
-        values[arch] = files[f"kiki-{system}-{arch}{suffix}"]
-    pin(script, values)
+for script in ("install.ps1", "install.sh"):
+    pin(script, {"Release": args.version})
 pin("SKILL.md", {"PS_SHA": files["install.ps1"], "SH_SHA": files["install.sh"]})
 pin("index.html", {"PS_SHA": files["install.ps1"], "SH_SHA": files["install.sh"],"Release": args.version})
 manifest = {"version": args.version, "sha256": files}
