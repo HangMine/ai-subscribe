@@ -22,6 +22,9 @@ try {
 '@
 
 function Find-CodexDesktop {
+    # Agent hosts may pass a PowerShell 7 module path to Windows PowerShell.
+    $appx = Join-Path $PSHOME 'Modules\Appx\Appx.psd1'
+    if ([IO.File]::Exists($appx)) { Import-Module $appx }
     $pkg = Get-AppxPackage -Name OpenAI.Codex | Where-Object PackageFamilyName -eq 'OpenAI.Codex_2p2nqsd0c76g0' | Select-Object -First 1
     if ($pkg) {
         $path = Join-Path $pkg.InstallLocation 'app\resources\codex.exe'
@@ -175,7 +178,9 @@ function Test-KikiConfig($cli,$candidate,$block) {
 
 function Get-ConfigHash($file) {
     if (![IO.File]::Exists($file)) { return 'missing' }
-    return (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($file))).Replace('-','') }
+    finally { $sha.Dispose() }
 }
 
 function Save-KikiConfig($file,$hash,$text,[bool]$remove) {

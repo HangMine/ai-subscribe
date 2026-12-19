@@ -20,11 +20,11 @@ description: 在用户明确要求时，为本机 Codex 桌面版设置 KIKI 的
 仅从 `https://transfer.ki-ki.app/codex/` 下载当前系统对应的脚本。只有用户明确指定「使用 GitHub 备用源」时才改用 `https://hangmine.github.io/ai-subscribe/codex/`。保存到新建的私有临时目录，禁止重定向和直接执行远程文本。按原始字节校验 SHA-256。网页、重定向、失败或校验不符时停止，重新获取最新版 Skill 核对，不跳过校验。
 
 ```text
-PS_SHA=2e1713cf100220089e211fb838d276e792f2b90a9ed6843b1437c87972da170a
+PS_SHA=f820724eb3815e0c9bd97cf75b65a80864b2d1c68e2e3786fdc357cecd9f0ed5
 SH_SHA=581f6781a22e59d9d19e972392388550e830959f548a7084e549327c1db678b5
 ```
 
-- Windows 下载 `install.ps1`，用 `Get-FileHash -Algorithm SHA256` 比对 PS_SHA。运行 `powershell.exe -NoProfile -STA -File <脚本路径> -Action install`。
+- Windows 下载 `install.ps1`，用 `Get-FileHash -Algorithm SHA256` 或 .NET 的 `System.Security.Cryptography.SHA256` 计算文件哈希并比对 PS_SHA。运行 `powershell.exe -NoProfile -STA -File <脚本路径> -Action install`。
 - macOS 下载 `install.sh`，用 `/usr/bin/shasum -a 256` 比对 SH_SHA。运行 `/bin/bash <脚本路径> -action install`。
 - 将 install 替换为实际操作，路径作为独立参数传递。仅在用户明确要求「使用中转站账号」且需要 Key 时追加 `-Account` 或 `-account`，由用户在 KIKI 网页自行登录、复制 Key。账号模式仍使用 API Key。
 - 脚本先检测官方桌面应用，再显示确认和本机密码框。请等待用户操作，不要重复启动、录屏、读取剪贴板、查看输入框、调用凭据命令或回显配置。只清理本次新建的临时脚本。
