@@ -5,6 +5,10 @@ param(
     [switch]$Account, [string]$SecretFile
 )
 $ErrorActionPreference = 'Stop'
+# A parent agent running pwsh can prepend PowerShell 7 modules that Windows
+# PowerShell cannot load. Use this process's built-in modules only.
+$env:PSModulePath = "$PSHOME\Modules"
+Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1"
 $utf8 = [Text.UTF8Encoding]::new($false,$true)
 $gateway = 'https://transfer.ki-ki.app/v1'
 $download = 'https://apps.microsoft.com/detail/9plm9xgg6vks'
@@ -15,6 +19,8 @@ $reader = @'
 $ErrorActionPreference = 'Stop'
 try {
     if (-not [Console]::IsOutputRedirected) { exit 1 }
+    $env:PSModulePath = "$PSHOME\Modules"
+    Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1"
     $cipher = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'key.dpapi'))
     $secret = ConvertTo-SecureString -String $cipher
     [Console]::WriteLine([Net.NetworkCredential]::new('', $secret).Password)
@@ -22,9 +28,6 @@ try {
 '@
 
 function Find-CodexDesktop {
-    # Agent hosts may pass a PowerShell 7 module path to Windows PowerShell.
-    $appx = Join-Path $PSHOME 'Modules\Appx\Appx.psd1'
-    if ([IO.File]::Exists($appx)) { Import-Module $appx }
     $pkg = Get-AppxPackage -Name OpenAI.Codex | Where-Object PackageFamilyName -eq 'OpenAI.Codex_2p2nqsd0c76g0' | Select-Object -First 1
     if ($pkg) {
         $path = Join-Path $pkg.InstallLocation 'app\resources\codex.exe'

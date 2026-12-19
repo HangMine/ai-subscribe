@@ -20,7 +20,7 @@ description: 在用户明确要求时，为本机 Codex 桌面版设置 KIKI 的
 仅从 `https://transfer.ki-ki.app/codex/` 下载当前系统对应的脚本。只有用户明确指定「使用 GitHub 备用源」时才改用 `https://hangmine.github.io/ai-subscribe/codex/`。保存到新建的私有临时目录，禁止重定向和直接执行远程文本。按原始字节校验 SHA-256。网页、重定向、失败或校验不符时停止，重新获取最新版 Skill 核对，不跳过校验。
 
 ```text
-PS_SHA=f820724eb3815e0c9bd97cf75b65a80864b2d1c68e2e3786fdc357cecd9f0ed5
+PS_SHA=660543a9192364eb1bf3c0678506ee79f8fdcc8b8f67d3ba0e2e6e3dada57e99
 SH_SHA=581f6781a22e59d9d19e972392388550e830959f548a7084e549327c1db678b5
 ```
 
